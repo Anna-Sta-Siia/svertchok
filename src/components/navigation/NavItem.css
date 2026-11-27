@@ -81,10 +81,10 @@
 ) {
   .nav-item:hover {
     color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     border-color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     background:
          #ffffff;
@@ -107,10 +107,10 @@
 
 .nav-item--active {
   color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   border-color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   background:
      #ffffff;
@@ -132,10 +132,10 @@
 
 .nav-item:active {
   color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   border-color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   transform:
     scale(1.045);
@@ -150,7 +150,7 @@
   outline:
     2px
     solid
-    var(--color-logo-green);
+    var(--color-interactive);
 
   outline-offset:
     4px;

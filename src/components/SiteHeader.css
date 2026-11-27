@@ -583,7 +583,7 @@
 ) {
   .site-header__icon-link:hover {
     color:
-      var(--color-logo-green);
+      var(--color-interactive);
   }
 
 
@@ -597,12 +597,12 @@
 
 .site-header__icon-link:focus-visible {
   color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   outline:
     2px
     solid
-    var(--color-logo-green);
+    var(--color-interactive);
 
   outline-offset:
     2px;

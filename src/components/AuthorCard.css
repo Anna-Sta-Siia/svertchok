@@ -439,14 +439,14 @@
     border-color:
       color-mix(
         in srgb,
-        var(--color-logo-green) 45%,
+        var(--color-interactive) 45%,
         transparent
       );
 
     background:
       color-mix(
         in srgb,
-        var(--color-logo-green) 7%,
+        var(--color-interactive) 7%,
         transparent
       );
   }
@@ -620,7 +620,7 @@
     border-color:
       color-mix(
         in srgb,
-        var(--color-logo-green) 24%,
+        var(--color-interactive) 24%,
         transparent
       );
 
@@ -1030,10 +1030,10 @@
 ) {
   .author-card__accordion-issue-link:hover {
     color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     text-decoration-color:
-      var(--color-logo-green);
+      var(--color-interactive);
   }
 }
 
@@ -1084,12 +1084,12 @@
 ) {
   .author-card__accordion-toggle:hover {
     color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     background:
       color-mix(
         in srgb,
-        var(--color-logo-green) 7%,
+        var(--color-interactive) 7%,
         transparent
       );
   }
@@ -1281,10 +1281,10 @@
 ) {
   .author-card__show-more-publications:hover {
     color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     text-decoration-color:
-      var(--color-logo-green);
+      var(--color-interactive);
   }
 }
 

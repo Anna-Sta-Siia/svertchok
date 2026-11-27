@@ -402,7 +402,7 @@ export default function InterviewsPage() {
           <span>
             теми,
             кто создаёт мир детской
-            литературы.
+            литературы
           </span>
         </p>
       </header>

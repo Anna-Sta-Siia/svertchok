@@ -176,22 +176,22 @@
 ) {
   .custom-select__button:hover {
     border-color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     background:
       transparent;
 
     color:
-      var(--color-logo-green);
+      var(----color-interactive);
   }
 }
 
 .custom-select__button[aria-expanded='true'] {
   border-color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   color:
-    var(--color-logo-green);
+    var(--color-interactive);
 }
 
 
@@ -199,13 +199,13 @@
   outline: none;
 
   border-color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   box-shadow:
     0 0 0 3px
     color-mix(
       in srgb,
-      var(--color-logo-green) 13%,
+      var(--color-interactive) 13%,
       transparent
     );
 }
@@ -286,8 +286,7 @@
 
   border-radius: 18px;
 
-  background:
-    var(--color-surface);
+  background:#ffffff;
 
   box-shadow:
     0 14px 32px

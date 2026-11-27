@@ -277,17 +277,17 @@
 
 .filter-panel__sort-button--active {
   border-color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   background:
     color-mix(
       in srgb,
-      var(--color-logo-green) 7%,
+      var(--color-interactive) 7%,
       transparent
     );
 
   color:
-    var(--color-logo-green);
+    var(--color-interactive);
 }
 
 
@@ -298,17 +298,17 @@
 ) {
   .filter-panel__sort-button:hover {
     border-color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     background:
       color-mix(
         in srgb,
-        var(--color-logo-green) 5%,
+        var(--color-interactive) 5%,
         transparent
       );
 
     color:
-      var(--color-logo-green);
+      var(--color-interactive);
   }
 }
 
@@ -317,7 +317,7 @@
   outline:
     2px
     solid
-    var(--color-logo-green);
+    var(--color-interactive);
 
   outline-offset:
     2px;
@@ -405,7 +405,7 @@
 ) {
   .filter-panel__reset:not(:disabled):hover {
     color:
-      var(--color-logo-green);
+      var(--color-interactive);
   }
 }
 
@@ -414,7 +414,7 @@
   outline:
     2px
     solid
-    var(--color-logo-green);
+    var(--color-interactive);
 
   outline-offset:
     3px;

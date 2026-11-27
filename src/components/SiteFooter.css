@@ -308,7 +308,7 @@
   outline:
     2px
     solid
-    var(--color-logo-green);
+    var(--color-interactive);
 
   outline-offset:
     4px;
@@ -476,7 +476,7 @@
 ) {
   .site-footer__contact-link:hover {
     color:
-      var(--color-logo-green);
+      var(--color-interactive);
   }
 
 
@@ -490,7 +490,7 @@
 
 .site-footer__contact-link:focus-visible {
   color:
-    var(--color-logo-green);
+    var(--color-interactive);
 }
 
 

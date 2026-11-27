@@ -262,10 +262,10 @@
 ) {
   .contact-overlay__close:hover {
     border-color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     transform:
       scale(1.05);
@@ -277,7 +277,7 @@
   outline:
     2px
     solid
-    var(--color-logo-green);
+    var(--color-interactive);
 
   outline-offset:
     3px;

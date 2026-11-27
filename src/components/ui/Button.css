@@ -125,10 +125,10 @@
 ) {
   .button--primary:hover {
     border-color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     background:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     color:
       var(--color-white);
@@ -141,10 +141,10 @@
 
 .button--primary:active {
   border-color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   background:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   color:
     var(--color-white);
@@ -183,13 +183,13 @@
 ) {
   .button--secondary:hover {
     border-color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     background:
       transparent;
 
     color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     transform:
       scale(1.035);
@@ -199,13 +199,13 @@
 
 .button--secondary:active {
   border-color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   background:
     transparent;
 
   color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   transform:
     scale(1.035);
@@ -263,20 +263,20 @@
       transparent;
 
     color:
-      var(--color-logo-green);
+      var(--color-interactive);
 
     text-decoration-color:
-      var(--color-logo-green);
+      var(--color-interactive);
   }
 }
 
 
 .button--tertiary:active {
   color:
-    var(--color-logo-green);
+    var(--color-interactive);
 
   text-decoration-color:
-    var(--color-logo-green);
+    var(--color-interactive);
 }
 
 
@@ -288,7 +288,7 @@
   outline:
     2px
     solid
-    var(--color-logo-green);
+    var(--color-interactive);
 
   outline-offset:
     4px;

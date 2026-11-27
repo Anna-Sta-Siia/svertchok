@@ -167,15 +167,32 @@ a {
   /* =====================
      BRAND COLORS
 
-     Fixed across all seasons:
-     bottle green + orange
+     Dark bottle green:
+     text and static elements
+
+     Light green:
+     interaction
+
+     Orange:
+     main accent
      ===================== */
 
   --color-brand-green:
     #4f8a62;
 
+  --color-brand-green-light:
+    #7ab38d;
+
   --color-brand-orange:
     #b9650b;
+
+
+  /* =====================
+     STATIC GREEN
+
+     Text and non-interactive
+     green elements
+     ===================== */
 
   --color-logo-green:
     var(--color-brand-green);
@@ -186,17 +203,32 @@ a {
   --color-text-soft:
     var(--color-brand-green);
 
+  --color-footer-text:
+    var(--color-brand-green);
+
+
+  /* =====================
+     ORANGE ACCENT
+     ===================== */
+
   --color-accent:
     var(--color-brand-orange);
-
-  --color-accent-hover:
-    var(--color-brand-green);
 
   --color-secondary:
     var(--color-brand-orange);
 
-  --color-footer-text:
-    var(--color-brand-green);
+
+  /* =====================
+     INTERACTION
+
+     hover / active / focus
+     ===================== */
+
+  --color-interactive:
+    var(--color-brand-green-light);
+
+  --color-accent-hover:
+    var(--color-interactive);
 
 
   /* =====================
@@ -229,14 +261,14 @@ a {
      orange
 
      Hover:
-     bottle green
+     light green
      ===================== */
 
   --color-scrollbar:
     var(--color-brand-orange);
 
   --color-scrollbar-hover:
-    var(--color-brand-green);
+    var(--color-interactive);
 
 
   /* =====================
@@ -328,7 +360,7 @@ h6 {
    orange
 
    Hover:
-   bottle green
+   light green
    ================================================== */
 
 
@@ -385,7 +417,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 
-/* Thumb hover — bottle green */
+/* Thumb hover — light green */
 
 html::-webkit-scrollbar-thumb:hover,
 body::-webkit-scrollbar-thumb:hover {
