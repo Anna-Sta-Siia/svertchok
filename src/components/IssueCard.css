@@ -925,6 +925,10 @@
 
   perspective:
     1400px;
+
+  transition:
+    transform
+      var(--transition-default);
 }
 
 
@@ -1039,6 +1043,43 @@
 
   -webkit-backface-visibility:
     hidden;
+
+  transition:
+    border-color
+      var(--transition-default),
+    box-shadow
+      var(--transition-default);
+}
+
+
+/* Hover only on devices with a real pointer.
+   The archive flip remains handled by the inner element. */
+
+@media (
+  hover: hover
+) and (
+  pointer: fine
+) {
+  .issue-card--archive:hover {
+    transform:
+      translateY(-2px);
+  }
+
+  .issue-card--archive:hover
+  .issue-card__archive-face {
+    border-color:
+      color-mix(
+        in srgb,
+        var(--color-logo-green) 24%,
+        transparent
+      );
+
+    box-shadow:
+      0
+      12px
+      26px
+      rgb(55 45 20 / 8%);
+  }
 }
 
 
@@ -1219,21 +1260,6 @@
 .issue-card__archive-description::-webkit-scrollbar {
   width:
     6px;
-}
-
-
-.issue-card__archive-description::-webkit-scrollbar-button,
-.issue-card__archive-description::-webkit-scrollbar-button:single-button,
-.issue-card__archive-description::-webkit-scrollbar-button:vertical:decrement,
-.issue-card__archive-description::-webkit-scrollbar-button:vertical:increment {
-  display:
-    none;
-
-  width:
-    0;
-
-  height:
-    0;
 }
 
 
@@ -1481,8 +1507,15 @@
   reduce
 ) {
   .issue-card--compact,
-  .issue-card__archive-inner {
+  .issue-card--archive,
+  .issue-card__archive-inner,
+  .issue-card__archive-face {
     transition:
+      none;
+  }
+
+  .issue-card--archive:hover {
+    transform:
       none;
   }
 }
@@ -1711,28 +1744,6 @@
   .issue-card__description::-webkit-scrollbar {
     width:
       8px;
-  }
-
-
-  .issue-card--featured-compact
-  .issue-card__description::-webkit-scrollbar-button,
-  .issue-card--featured-compact
-  .issue-card__description::-webkit-scrollbar-button:single-button,
-  .issue-card--featured-compact
-  .issue-card__description::-webkit-scrollbar-button:vertical:decrement,
-  .issue-card--featured-compact
-  .issue-card__description::-webkit-scrollbar-button:vertical:increment {
-    display:
-      none;
-
-    width:
-      0;
-
-    height:
-      0;
-
-    background:
-      transparent;
   }
 
 

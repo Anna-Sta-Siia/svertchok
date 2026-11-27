@@ -108,22 +108,15 @@
   overflow-y:
     auto;
 
-  padding-right:
-    8px;
+  padding:
+  4px
+  8px
+  4px
+  0;
 
   overscroll-behavior:
     contain;
 
-  scrollbar-width:
-    thin;
-
-  scrollbar-color:
-    color-mix(
-      in srgb,
-      var(--color-accent) 58%,
-      transparent
-    )
-    transparent;
 }
 
 
@@ -195,11 +188,19 @@
    RECENT SCROLLBAR
    ========================= */
 
+/* Chrome / Edge / Safari */
+
 .issues-list--recent
 .issues-list__items::-webkit-scrollbar {
   width:
     8px;
 }
+
+
+/*
+ * Intentionally no ::-webkit-scrollbar-button override.
+ * Chrome / Edge keep their native up/down arrows.
+ */
 
 
 .issues-list--recent
@@ -238,6 +239,8 @@
 }
 
 
+/* Default — bottle green */
+
 .issues-list--recent
 .issues-list__items::-webkit-scrollbar-thumb {
   min-height:
@@ -252,28 +255,39 @@
     999px;
 
   background:
-    color-mix(
-      in srgb,
-      var(--color-accent) 58%,
-      transparent
-    );
+    var(--color-logo-green);
 
   background-clip:
     padding-box;
 }
 
 
+/* Hover — light interactive green */
+
 .issues-list--recent
 .issues-list__items::-webkit-scrollbar-thumb:hover {
   background:
-    color-mix(
-      in srgb,
-      var(--color-accent) 76%,
-      transparent
-    );
+    var(--color-interactive);
 
   background-clip:
     padding-box;
+}
+
+
+/* Firefox */
+
+@supports not selector(
+  ::-webkit-scrollbar
+) {
+  .issues-list--recent
+  .issues-list__items {
+    scrollbar-width:
+      thin;
+
+    scrollbar-color:
+      var(--color-logo-green)
+      transparent;
+  }
 }
 
 

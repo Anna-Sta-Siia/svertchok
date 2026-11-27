@@ -44,6 +44,14 @@
 
   scroll-margin-top:
     120px;
+
+    transition:
+  transform
+    var(--transition-default),
+  border-color
+    var(--transition-default),
+  box-shadow
+    var(--transition-default);
 }
 
 
@@ -281,6 +289,23 @@
 ) and (
   pointer: fine
 ) {
+  .interview-card:hover {
+    transform:
+      translateY(-2px);
+
+    border-color:
+      color-mix(
+        in srgb,
+        var(--color-interactive) 24%,
+        transparent
+      );
+
+    box-shadow:
+      0
+      11px
+      26px
+      rgb(55 45 20 / 7%);
+  }
   .interview-card__author-link:hover {
     color:
       var(--color-accent);

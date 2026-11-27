@@ -346,24 +346,15 @@
 
   overscroll-behavior:
     contain;
-
-  scrollbar-width:
-    thin;
-
-  scrollbar-color:
-    color-mix(
-      in srgb,
-      var(--color-accent) 46%,
-      transparent
-    )
-    transparent;
 }
 
+
+/* Chrome / Edge / Safari */
 
 .author-card__issue-links--scroll::-webkit-scrollbar,
 .author-card__accordion::-webkit-scrollbar {
   width:
-    5px;
+    8px;
 }
 
 
@@ -374,17 +365,61 @@
 }
 
 
+/* Default — bottle green */
+
 .author-card__issue-links--scroll::-webkit-scrollbar-thumb,
 .author-card__accordion::-webkit-scrollbar-thumb {
+  min-height:
+    28px;
+
+  border:
+    2px
+    solid
+    transparent;
+
   border-radius:
     999px;
 
   background:
-    color-mix(
-      in srgb,
-      var(--color-accent) 42%,
-      transparent
-    );
+    var(--color-logo-green);
+
+  background-clip:
+    padding-box;
+}
+
+
+/* Hover — light interactive green */
+
+.author-card__issue-links--scroll::-webkit-scrollbar-thumb:hover,
+.author-card__accordion::-webkit-scrollbar-thumb:hover {
+  background:
+    var(--color-interactive);
+
+  background-clip:
+    padding-box;
+}
+
+
+/*
+ * Intentionally no ::-webkit-scrollbar-button override.
+ * Chrome / Edge keep their native up/down arrows.
+ */
+
+
+/* Firefox */
+
+@supports not selector(
+  ::-webkit-scrollbar
+) {
+  .author-card__issue-links--scroll,
+  .author-card__accordion {
+    scrollbar-width:
+      thin;
+
+    scrollbar-color:
+      var(--color-logo-green)
+      transparent;
+  }
 }
 
 
@@ -543,11 +578,13 @@
     13px
     rgb(50 45 30 / 3%);
 
-  transition:
-    border-color
-      var(--transition-default),
-    box-shadow
-      var(--transition-default);
+ transition:
+  transform
+    var(--transition-default),
+  border-color
+    var(--transition-default),
+  box-shadow
+    var(--transition-default);
 }
 
 
@@ -617,6 +654,9 @@
   pointer: fine
 ) {
   .author-card--compact:hover {
+    transform:
+      translateY(-2px);
+
     border-color:
       color-mix(
         in srgb,
@@ -643,6 +683,10 @@
     4px;
 }
 
+.author-card--compact:active {
+  transform:
+    translateY(0);
+}
 
 /* ==================================================
    FEATURED
@@ -1005,21 +1049,12 @@
 
   line-height:
     1.25;
-
-  text-decoration:
-    underline;
-
-  text-decoration-color:
-    transparent;
-
-  text-underline-offset:
-    4px;
+text-decoration: none;
 
   transition:
     color
       var(--transition-default),
-    text-decoration-color
-      var(--transition-default);
+  
 }
 
 
@@ -1032,8 +1067,6 @@
     color:
       var(--color-interactive);
 
-    text-decoration-color:
-      var(--color-interactive);
   }
 }
 

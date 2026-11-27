@@ -3,17 +3,13 @@
    ========================= */
 
 .site-header {
-  position:
-    relative;
+  position: relative;
 
-  z-index:
-    20;
+  z-index: 20;
 
-  width:
-    100%;
+  width: 100%;
 
-  background:
-    transparent;
+  background: transparent;
 }
 
 
@@ -22,8 +18,7 @@
    ========================= */
 
 .site-header__shell {
-  display:
-    grid;
+  display: grid;
 
   grid-template-columns:
     minmax(130px, 1fr)
@@ -33,11 +28,9 @@
   grid-template-areas:
     "mascot center rail";
 
-  align-items:
-    center;
+  align-items: center;
 
-  gap:
-    28px;
+  gap: 28px;
 
   width:
     min(
@@ -46,8 +39,7 @@
     );
 
   margin:
-    0
-    auto;
+    0 auto;
 }
 
 
@@ -65,8 +57,44 @@
 
 .site-header--hero
 .site-header__shell {
-  min-height:
-    190px;
+  min-height: 220px;
+}
+
+
+/* =========================
+   HERO COMPOSITION
+
+   Large screens:
+   - larger mascot
+   - larger title
+   - title moved closer
+     to the mascot
+
+   The shift progressively
+   decreases with viewport size.
+   ========================= */
+
+.site-header--hero
+.site-header__mascot {
+  width:
+    clamp(
+      185px,
+      12vw,
+      205px
+    );
+}
+
+
+.site-header--hero
+.site-header__center {
+  transform:
+    translateX(
+      clamp(
+        -115px,
+        -6vw,
+        -60px
+      )
+    );
 }
 
 
@@ -84,8 +112,7 @@
 
 .site-header--compact
 .site-header__shell {
-  min-height:
-    82px;
+  min-height: 82px;
 }
 
 
@@ -94,47 +121,34 @@
    ========================= */
 
 .site-header__mascot-link {
-  grid-area:
-    mascot;
+  grid-area: mascot;
 
-  display:
-    flex;
+  display: flex;
 
-  align-items:
-    center;
+  align-items: center;
 
-  justify-content:
-    flex-start;
+  justify-content: flex-start;
 
-  justify-self:
-    start;
+  justify-self: start;
 
-  border-radius:
-    16px;
+  border-radius: 16px;
 
-  text-decoration:
-    none;
+  text-decoration: none;
 }
 
 
 .site-header__mascot {
-  display:
-    block;
+  display: block;
 
-  width:
-    155px;
+  width: 155px;
 
-  height:
-    auto;
+  height: auto;
 
-  object-fit:
-    contain;
+  object-fit: contain;
 
-  transform:
-    scale(1);
+  transform: scale(1);
 
-  transform-origin:
-    center;
+  transform-origin: center;
 
   transition:
     transform
@@ -145,8 +159,7 @@
 
 .site-header--compact
 .site-header__mascot {
-  width:
-    74px;
+  width: 74px;
 }
 
 
@@ -167,10 +180,9 @@
   outline:
     2px
     solid
-    var(--color-accent);
+    var(--color-interactive);
 
-  outline-offset:
-    5px;
+  outline-offset: 5px;
 }
 
 
@@ -179,32 +191,23 @@
    ========================= */
 
 .site-header__center {
-  grid-area:
-    center;
+  grid-area: center;
 
-  display:
-    flex;
+  display: flex;
 
-  flex-direction:
-    column;
+  flex-direction: column;
 
-  align-items:
-    center;
+  align-items: center;
 
-  justify-content:
-    center;
+  justify-content: center;
 
-  justify-self:
-    center;
+  justify-self: center;
 
-  min-width:
-    0;
+  min-width: 0;
 
-  gap:
-    14px;
+  gap: 20px;
 
-  text-align:
-    center;
+  text-align: center;
 }
 
 
@@ -219,8 +222,7 @@
       100%
     );
 
-  margin:
-    0;
+  margin: 0;
 
   color:
     var(--color-logo-green);
@@ -236,19 +238,15 @@
     );
 
   font-weight:
-    500;
+    var(--font-weight-ui);
 
-  line-height:
-    1.45;
+  line-height: 1.45;
 
-  letter-spacing:
-    0.035em;
+  letter-spacing: 0.035em;
 
-  text-align:
-    center;
+  text-align: center;
 
-  text-wrap:
-    balance;
+  text-wrap: balance;
 }
 
 
@@ -257,53 +255,39 @@
    ========================= */
 
 .site-header__hero-brand {
-  display:
-    flex;
+  display: flex;
 
-  align-items:
-    center;
+  align-items: center;
 
-  justify-content:
-    center;
+  justify-content: center;
 
-  border-radius:
-    14px;
+  border-radius: 14px;
 
-  text-decoration:
-    none;
+  text-decoration: none;
 }
 
 
 .site-header__hero-title {
-  display:
-    flex;
+  display: flex;
 
-  align-items:
-    center;
+  align-items: center;
 
-  justify-content:
-    center;
+  justify-content: center;
 
-  gap:
-    6px;
+  gap: 6px;
 }
 
 
 .site-header__hero-letter {
-  display:
-    block;
+  display: block;
 
-  width:
-    auto;
+  width: auto;
 
-  height:
-    70px;
+  height: 74px;
 
-  object-fit:
-    contain;
+  object-fit: contain;
 
-  transform:
-    scale(1);
+  transform: scale(1);
 
   transition:
     transform
@@ -329,10 +313,9 @@
   outline:
     2px
     solid
-    var(--color-accent);
+    var(--color-interactive);
 
-  outline-offset:
-    6px;
+  outline-offset: 6px;
 }
 
 
@@ -341,38 +324,28 @@
    ========================= */
 
 .site-header__compact-brand {
-  display:
-    flex;
+  display: flex;
 
-  align-items:
-    center;
+  align-items: center;
 
-  justify-content:
-    center;
+  justify-content: center;
 
-  border-radius:
-    12px;
+  border-radius: 12px;
 
-  text-decoration:
-    none;
+  text-decoration: none;
 }
 
 
 .site-header__compact-title {
-  display:
-    block;
+  display: block;
 
-  width:
-    210px;
+  width: 210px;
 
-  height:
-    auto;
+  height: auto;
 
-  object-fit:
-    contain;
+  object-fit: contain;
 
-  transform:
-    scale(1);
+  transform: scale(1);
 
   transition:
     transform
@@ -398,10 +371,9 @@
   outline:
     2px
     solid
-    var(--color-accent);
+    var(--color-interactive);
 
-  outline-offset:
-    5px;
+  outline-offset: 5px;
 }
 
 
@@ -410,42 +382,33 @@
    ========================= */
 
 .site-header__rail {
-  grid-area:
-    rail;
+  grid-area: rail;
 
-  display:
-    flex;
+  display: flex;
 
-  flex-direction:
-    column;
+  flex-direction: column;
 
-  align-items:
-    center;
+  align-items: center;
 
-  justify-content:
-    center;
+  justify-content: center;
 
-  justify-self:
-    end;
+  justify-self: end;
 
-  gap:
-    7px;
+  gap: 7px;
 }
 
 
 /*
- * Sur les pages internes,
- * le header reste compact :
- * les icônes passent en ligne.
+ * Internal pages:
+ * compact header keeps
+ * icons horizontally.
  */
 
 .site-header--compact
 .site-header__rail {
-  flex-direction:
-    row;
+  flex-direction: row;
 
-  gap:
-    5px;
+  gap: 5px;
 }
 
 
@@ -454,68 +417,52 @@
    ========================= */
 
 .site-header__icon-link {
-  position:
-    relative;
+  position: relative;
 
-  display:
-    inline-flex;
+  display: inline-flex;
 
-  align-items:
-    center;
+  align-items: center;
 
-  justify-content:
-    center;
+  justify-content: center;
 
-  width:
-    38px;
+  width: 38px;
 
-  height:
-    38px;
+  height: 38px;
 
-  padding:
-    0;
+  padding: 0;
 
-  border:
-    0;
+  border: 0;
 
-  border-radius:
-    10px;
+  border-radius: 10px;
 
-  background:
-    transparent;
+  background: transparent;
 
   color:
     var(--color-accent);
 
-  text-decoration:
-    none;
+  text-decoration: none;
 
-  cursor:
-    pointer;
+  cursor: pointer;
 
   transition:
     color
-      var(--transition-default);
+    var(--transition-default);
 }
 
 
 /*
  * PNG is used as a mask.
  *
- * This lets the icon follow
- * currentColor exactly:
- * orange → bottle green.
+ * It follows currentColor:
+ * orange → interactive green.
  */
 
 .site-header__icon-image {
-  display:
-    block;
+  display: block;
 
-  width:
-    31px;
+  width: 31px;
 
-  height:
-    31px;
+  height: 31px;
 
   background:
     currentColor;
@@ -546,8 +493,8 @@
 
   transition:
     transform
-      180ms
-      ease;
+    180ms
+    ease;
 }
 
 
@@ -558,21 +505,17 @@
 
 .site-header__action:first-child
 .site-header__icon-image {
-  width:
-    33px;
+  width: 33px;
 
-  height:
-    33px;
+  height: 33px;
 }
 
 
 .site-header__action:last-child
 .site-header__icon-image {
-  width:
-    35px;
+  width: 35px;
 
-  height:
-    35px;
+  height: 35px;
 }
 
 
@@ -604,8 +547,7 @@
     solid
     var(--color-interactive);
 
-  outline-offset:
-    2px;
+  outline-offset: 2px;
 }
 
 
@@ -617,17 +559,14 @@
   content:
     attr(data-tooltip);
 
-  position:
-    absolute;
+  position: absolute;
 
-  z-index:
-    60;
+  z-index: 60;
 
   width:
     max-content;
 
-  max-width:
-    160px;
+  max-width: 160px;
 
   padding:
     6px
@@ -642,8 +581,7 @@
       transparent
     );
 
-  border-radius:
-    9px;
+  border-radius: 9px;
 
   background:
     color-mix(
@@ -664,23 +602,17 @@
   font-family:
     var(--font-main);
 
-  font-size:
-    0.82rem;
+  font-size: 0.82rem;
 
-  font-weight:
-    600;
+  font-weight: 600;
 
-  line-height:
-    1.2;
+  line-height: 1.2;
 
-  white-space:
-    nowrap;
+  white-space: nowrap;
 
-  opacity:
-    0;
+  opacity: 0;
 
-  pointer-events:
-    none;
+  pointer-events: none;
 
   transition:
     opacity
@@ -691,15 +623,13 @@
 
 
 /*
- * Hero:
- * icons are vertical,
+ * Hero desktop:
  * tooltip appears on the left.
  */
 
 .site-header--hero
 .site-header__icon-link::after {
-  top:
-    50%;
+  top: 50%;
 
   right:
     calc(100% + 9px);
@@ -714,7 +644,6 @@
 
 /*
  * Compact:
- * icons are horizontal,
  * tooltip appears below.
  */
 
@@ -723,8 +652,7 @@
   top:
     calc(100% + 7px);
 
-  left:
-    50%;
+  left: 50%;
 
   transform:
     translate(
@@ -740,8 +668,7 @@
   pointer: fine
 ) {
   .site-header__icon-link:hover::after {
-    opacity:
-      1;
+    opacity: 1;
   }
 
 
@@ -767,11 +694,8 @@
 
 
 .site-header__icon-link:focus-visible::after {
-  opacity:
-    1;
+  opacity: 1;
 }
-
-
 
 
 /* =========================
@@ -779,17 +703,13 @@
    ========================= */
 
 .site-header__action {
-  position:
-    relative;
+  position: relative;
 
-  display:
-    flex;
+  display: flex;
 
-  align-items:
-    center;
+  align-items: center;
 
-  justify-content:
-    center;
+  justify-content: center;
 }
 
 
@@ -809,51 +729,60 @@
     width:
       calc(100% - 40px);
 
-    gap:
-      18px;
+    gap: 18px;
   }
 
 
   .site-header__mascot {
+    width: 125px;
+  }
+
+
+  .site-header--hero
+  .site-header__mascot {
     width:
-      125px;
+      clamp(
+        150px,
+        16vw,
+        175px
+      );
+  }
+
+
+  .site-header--hero
+  .site-header__center {
+    transform:
+      translateX(-48px);
   }
 
 
   .site-header--compact
   .site-header__mascot {
-    width:
-      60px;
+    width: 60px;
   }
 
 
   .site-header__hero-letter {
-    height:
-      58px;
+    height: 61px;
   }
 
 
   .site-header__compact-title {
-    width:
-      172px;
+    width: 172px;
   }
 
 
   .site-header__icon-link {
-    width:
-      35px;
+    width: 35px;
 
-    height:
-      35px;
+    height: 35px;
   }
 
 
   .site-header__icon-image {
-    width:
-      28px;
+    width: 28px;
 
-    height:
-      28px;
+    height: 28px;
   }
 }
 
@@ -869,86 +798,145 @@
     padding:
       14px
       0
-      20px;
+      22px;
   }
 
 
   .site-header__shell {
-    grid-template-columns:
-      80px
-      minmax(0, 1fr)
-      38px;
-
     width:
       calc(100% - 24px);
 
-    gap:
-      8px;
+    gap: 8px;
+  }
+
+
+  /* =====================
+     HERO MOBILE LAYOUT
+
+     Row 1:
+     mascot + title
+
+     Row 2:
+     actions centred below
+     ===================== */
+
+  .site-header--hero
+  .site-header__shell {
+    grid-template-columns:
+      82px
+      minmax(0, 1fr);
+
+    grid-template-areas:
+      "mascot center"
+      "rail rail";
+
+    align-items: start;
+
+    row-gap: 14px;
+
+    min-height: auto;
   }
 
 
   .site-header--hero
-  .site-header__shell {
-    min-height:
-      145px;
+  .site-header__mascot-link {
+    align-self: center;
+  }
+
+
+  .site-header--hero
+  .site-header__center {
+    align-self: center;
+
+    transform: none;
+
+    gap: 14px;
   }
 
 
   .site-header__mascot {
-    width:
-      78px;
+    width: 78px;
+  }
+
+
+  .site-header--hero
+  .site-header__mascot {
+    width: 92px;
   }
 
 
   .site-header__hero-letter {
-    height:
-      43px;
+    height: 46px;
   }
 
 
   .site-header__hero-title {
-    gap:
-      3px;
+    gap: 4px;
   }
 
 
   .site-header__kicker {
-    font-size:
-      0.76rem;
+    font-size: 0.76rem;
 
-    line-height:
-      1.4;
+    line-height: 1.45;
   }
 
 
+  /* =====================
+     MOBILE HERO ACTIONS
+     ===================== */
+
+  .site-header--hero
   .site-header__rail {
-    gap:
-      3px;
+    grid-area: rail;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content: center;
+
+    justify-self: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    margin-top: 2px;
   }
 
 
   .site-header__icon-link {
-    width:
-      31px;
+    width: 31px;
 
-    height:
-      31px;
+    height: 31px;
   }
 
 
   .site-header__icon-image {
-    width:
-      25px;
+    width: 25px;
 
-    height:
-      25px;
+    height: 25px;
   }
 
 
   /*
-   * Compact header:
-   * mascot / title / icons.
+   * Tooltips are unnecessary
+   * on the small hero layout.
    */
+
+  .site-header--hero
+  .site-header__icon-link::after {
+    display: none;
+  }
+
+
+  /* =====================
+     COMPACT MOBILE
+
+     Preserve the existing
+     single-row compact header.
+     ===================== */
 
   .site-header--compact
   .site-header__shell {
@@ -956,46 +944,44 @@
       auto
       1fr
       auto;
+
+    grid-template-areas:
+      "mascot center rail";
   }
 
 
   .site-header--compact
   .site-header__mascot {
-    width:
-      42px;
+    width: 42px;
   }
 
 
   .site-header__compact-title {
-    width:
-      124px;
+    width: 124px;
   }
 
 
   .site-header--compact
   .site-header__rail {
-    gap:
-      1px;
+    flex-direction: row;
+
+    gap: 1px;
   }
 
 
   .site-header--compact
   .site-header__icon-link {
-    width:
-      27px;
+    width: 27px;
 
-    height:
-      27px;
+    height: 27px;
   }
 
 
   .site-header--compact
   .site-header__icon-image {
-    width:
-      22px;
+    width: 22px;
 
-    height:
-      22px;
+    height: 22px;
   }
 }
 
@@ -1008,71 +994,124 @@
   max-width: 480px
 ) {
   .site-header__shell {
-    grid-template-columns:
-      62px
-      minmax(0, 1fr)
-      30px;
-
     width:
       calc(100% - 16px);
 
-    gap:
-      5px;
+    gap: 5px;
+  }
+
+
+  .site-header--hero
+  .site-header__shell {
+    grid-template-columns:
+      64px
+      minmax(0, 1fr);
+
+    grid-template-areas:
+      "mascot center"
+      "rail rail";
+
+    row-gap: 10px;
   }
 
 
   .site-header__mascot {
-    width:
-      60px;
+    width: 60px;
   }
 
 
+  .site-header--hero
+  .site-header__mascot {
+    width: 70px;
+  }
+
+
+  .site-header--hero
+  .site-header__center {
+    transform: none;
+
+    gap: 12px;
+  }
+
+
+  /*
+   * Fluid sizing prevents
+   * the seven separate letters
+   * from overflowing narrow
+   * 320–375px screens.
+   */
+
   .site-header__hero-letter {
     height:
-      34px;
+      clamp(
+        32px,
+        9.5vw,
+        37px
+      );
   }
 
 
   .site-header__hero-title {
-    gap:
-      2px;
+    gap: 2px;
   }
 
 
   .site-header__kicker {
     font-size:
-      0.67rem;
+      clamp(
+        0.64rem,
+        2.8vw,
+        0.7rem
+      );
+
+    line-height: 1.4;
+  }
+
+
+  .site-header--hero
+  .site-header__rail {
+    gap: 8px;
+
+    margin-top: 2px;
   }
 
 
   .site-header__icon-link {
-    width:
-      27px;
+    width: 27px;
 
-    height:
-      27px;
+    height: 27px;
   }
 
 
   .site-header__icon-image {
-    width:
-      22px;
+    width: 22px;
 
-    height:
-      22px;
+    height: 22px;
+  }
+
+
+  /* Compact remains compact */
+
+  .site-header--compact
+  .site-header__shell {
+    grid-template-columns:
+      auto
+      1fr
+      auto;
+
+    grid-template-areas:
+      "mascot center rail";
   }
 
 
   .site-header--compact
   .site-header__mascot {
-    width:
-      36px;
+    width: 36px;
   }
 
 
   .site-header__compact-title {
-    width:
-      102px;
+    width: 102px;
   }
 }
 
@@ -1089,7 +1128,6 @@
   .site-header__hero-letter,
   .site-header__compact-title,
   .site-header__icon-image {
-    transition:
-      none;
+    transition: none;
   }
 }

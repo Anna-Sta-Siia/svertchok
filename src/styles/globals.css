@@ -163,7 +163,14 @@ a {
   --color-white:
     #ffffff;
 
+/* Component surfaces:
+   cards, panels, form fields */
 
+--color-surface:
+  #fffdf8;
+
+--color-surface-soft:
+  #fffaf4;
   /* =====================
      BRAND COLORS
 

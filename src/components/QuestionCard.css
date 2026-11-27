@@ -416,6 +416,39 @@
     rgb(
       55 45 20 / 4%
     );
+
+  transition:
+    transform
+      var(--transition-default),
+    border-color
+      var(--transition-default),
+    box-shadow
+      var(--transition-default);
+}
+
+
+@media (
+  hover: hover
+) and (
+  pointer: fine
+) {
+  .question-card--compact:hover {
+    transform:
+      translateY(-2px);
+
+    border-color:
+      color-mix(
+        in srgb,
+        var(--color-logo-green) 24%,
+        transparent
+      );
+
+    box-shadow:
+      0
+      11px
+      24px
+      rgb(55 45 20 / 7%);
+  }
 }
 
 
@@ -561,5 +594,24 @@
   .question-card__question {
     font-size:
       1.65rem;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+  .question-card--compact {
+    transition:
+      none;
+  }
+
+  .question-card--compact:hover {
+    transform:
+      none;
   }
 }

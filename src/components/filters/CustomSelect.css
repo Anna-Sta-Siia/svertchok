@@ -182,7 +182,7 @@
       transparent;
 
     color:
-      var(----color-interactive);
+      var(--color-interactive);
   }
 }
 
@@ -268,8 +268,8 @@
 
   display: flex;
   flex-direction: column;
-
-  max-height: 160px;
+height: 150px;
+max-height: 150px;
 
   overflow-x: hidden;
   overflow-y: auto;
