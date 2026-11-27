@@ -1,35 +1,69 @@
+/* =========================
+   SITE SHELL
+   ========================= */
+
 .site-shell {
   position: relative;
 
   min-height: 100vh;
 
-  background: white;
+  background: #ffffff;
   color: var(--color-text);
 }
 
-/* MAIN CONTENT */
+
+/* =========================
+   MAIN CONTENT
+
+   Content is above the
+   seasonal decoration layer.
+   ========================= */
 
 .site-layout {
   position: relative;
   z-index: 2;
-padding:4% 5% 3% 5%;
-  margin: 0 auto 0;
+
+  padding:
+    4%
+    5%
+    3%
+    5%;
+
+  margin:
+    0
+    auto;
 }
+
 
 /* =========================
    SEASONAL BACKGROUND
+
+   One global decorative layer.
+
+   Leaves / flowers / berries /
+   snowflakes live behind the
+   page content.
+
+   pointer-events: none means
+   they never block clicks.
    ========================= */
 
 .season-background {
   position: fixed;
+
   inset: 0;
 
   z-index: 0;
 
-  pointer-events: none;
-
   overflow: hidden;
+
+  pointer-events: none;
 }
+
+
+/* =========================
+   SEASONAL IMAGE
+   ========================= */
 
 .season-background__image {
   position: absolute;
@@ -39,19 +73,27 @@ padding:4% 5% 3% 5%;
 
   object-fit: contain;
 
-
   animation:
-    seasonal-drift 12s
+    seasonal-drift
+    12s
     ease-in-out
     infinite;
+
+  will-change:
+    transform,
+    opacity;
 }
 
-/* individual positions */
+
+/* =========================
+   INDIVIDUAL POSITIONS
+   ========================= */
 
 .season-background__image--1 {
   top: 9%;
   left: 5%;
 }
+
 
 .season-background__image--2 {
   top: 14%;
@@ -63,6 +105,7 @@ padding:4% 5% 3% 5%;
   animation-delay: -2s;
 }
 
+
 .season-background__image--3 {
   top: 30%;
   right: 8%;
@@ -72,6 +115,7 @@ padding:4% 5% 3% 5%;
 
   animation-delay: -4s;
 }
+
 
 .season-background__image--4 {
   top: 47%;
@@ -83,6 +127,7 @@ padding:4% 5% 3% 5%;
   animation-delay: -6s;
 }
 
+
 .season-background__image--5 {
   top: 55%;
   left: 56%;
@@ -92,6 +137,7 @@ padding:4% 5% 3% 5%;
 
   animation-delay: -1s;
 }
+
 
 .season-background__image--6 {
   top: 69%;
@@ -103,6 +149,7 @@ padding:4% 5% 3% 5%;
   animation-delay: -5s;
 }
 
+
 .season-background__image--7 {
   top: 82%;
   left: 7%;
@@ -112,6 +159,7 @@ padding:4% 5% 3% 5%;
 
   animation-delay: -3s;
 }
+
 
 .season-background__image--8 {
   top: 89%;
@@ -123,60 +171,99 @@ padding:4% 5% 3% 5%;
   animation-delay: -7s;
 }
 
+
+/* =========================
+   SEASONAL DRIFT
+
+   The image:
+   - starts invisible
+   - appears progressively
+   - moves down gently
+   - disappears before reset
+
+   The reset therefore cannot
+   be seen travelling upward.
+   ========================= */
+
 @keyframes seasonal-drift {
   0% {
-    opacity:
-      0;
+    opacity: 0;
 
     transform:
-      translateY(-10px)
-      rotate(-3deg);
+      translateY(-35px)
+      rotate(-6deg);
   }
 
   12% {
-    opacity:
-      0.5;
+    opacity: 0.42;
   }
 
-  85% {
-    opacity:
-      0.5;
+  45% {
+    transform:
+      translateY(20px)
+      rotate(2deg);
+  }
+
+  82% {
+    opacity: 0.42;
   }
 
   100% {
-    opacity:
-      0;
+    opacity: 0;
 
     transform:
-      translateY(20px)
-      rotate(4deg);
+      translateY(90px)
+      rotate(8deg);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
   .season-background__image {
     animation: none;
+
+    opacity: 0.3;
   }
 }
+
 
 /* =========================
    TABLET
    ========================= */
 
-@media (max-width: 900px) {
+@media (
+  max-width: 900px
+) {
   .site-layout {
-    width: calc(100% - 40px);
+    width:
+      calc(
+        100% - 40px
+      );
   }
 }
+
 
 /* =========================
    MOBILE
    ========================= */
 
-@media (max-width: 600px) {
+@media (
+  max-width: 600px
+) {
   .site-layout {
-    width: calc(100% - 24px);
+    width:
+      calc(
+        100% - 24px
+      );
   }
+
 
   .season-background__image {
     width: 48px;

@@ -33,7 +33,7 @@
     var(--radius-button);
 
   background:
-    transparent;
+    #ffffff;
 
   color:
     var(--color-accent);
@@ -87,7 +87,7 @@
       var(--color-logo-green);
 
     background:
-      transparent;
+         #ffffff;
 
     transform:
       scale(1.045);
@@ -113,7 +113,7 @@
     var(--color-logo-green);
 
   background:
-    transparent;
+     #ffffff;
 
   transform:
     scale(1.045);

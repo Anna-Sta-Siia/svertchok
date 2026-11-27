@@ -9,102 +9,86 @@
 
 html {
   scroll-behavior: smooth;
-
-  background:
-    #ffffff;
+  background: #ffffff;
 }
 
 
 body {
-  margin:
-    0;
+  margin: 0;
 
-  background:
-    var(--color-background);
+  background: var(--color-background);
+  color: var(--color-text);
 
-  color:
-    var(--color-text);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
 
-  font-family:
-    var(--font-main);
-
-  font-size:
-    1rem;
-
-  font-weight:
-    var(--font-weight-medium);
-
-  line-height:
-    1.6;
-
-  text-rendering:
-    optimizeLegibility;
+  text-rendering: optimizeLegibility;
 }
 
 
 .app-theme {
-  min-height:
-    100vh;
+  min-height: 100vh;
 
-  background:
-    var(--color-background);
+  background: var(--color-background);
+  color: var(--color-text);
 
-  color:
-    var(--color-text);
-
-  font-family:
-    var(--font-main);
-
-  font-weight:
-    var(--font-weight-medium);
+  font-family: var(--font-main);
+  font-weight: var(--font-weight-regular);
 }
 
 
+/* =========================
+   FORM ELEMENTS
+   ========================= */
+
 button,
 select {
-  font-family:
-    var(--font-ui);
-
-  font-weight:
-    var(--font-weight-medium);
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-ui);
 }
 
 
 input,
 textarea {
-  font-family:
-    var(--font-main);
-
-  font-weight:
-    var(--font-weight-medium);
+  font-family: var(--font-main);
+  font-weight: var(--font-weight-regular);
 }
 
 
 button {
-  cursor:
-    pointer;
+  cursor: pointer;
 }
 
+
+/* =========================
+   MEDIA
+   ========================= */
 
 img {
-  display:
-    block;
-
-  max-width:
-    100%;
+  display: block;
+  max-width: 100%;
 }
 
 
+/* =========================
+   TEXT
+   ========================= */
+
 p {
-  text-wrap:
-    pretty;
+  text-wrap: pretty;
 }
 
 
 strong,
 b {
-  font-weight:
-    var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
+}
+
+
+a {
+  color: inherit;
 }
 
 
@@ -118,41 +102,55 @@ b {
      TYPOGRAPHY
      ===================== */
 
+  /* Main editorial font:
+     texts, articles,
+     descriptions, forms */
+
   --font-main:
-    'Lora',
-    Georgia,
-    'Times New Roman',
-    serif;
-
-
-  --font-ui:
-    'Comfortaa',
-    'Trebuchet MS',
+    'Arimo',
     Arial,
+    Helvetica,
     sans-serif;
 
 
+  /* Handwritten UI font:
+     headings, navigation,
+     buttons, accents */
+
+  --font-ui:
+    'Neucha',
+    'Comic Sans MS',
+    cursive;
+
+
   /* Compatibility while old
-     components are migrated. */
+     components are migrated */
 
   --font-accent:
     var(--font-ui);
 
 
-  --font-weight-light:
-    150;
+  /* Arimo supports variable
+     weights from 400 to 700 */
 
   --font-weight-regular:
-    200;
-
-  --font-weight-medium:
-    300;
-
-  --font-weight-semibold:
     400;
 
-  --font-weight-bold:
+  --font-weight-medium:
+    500;
+
+  --font-weight-semibold:
     600;
+
+  --font-weight-bold:
+    700;
+
+
+  /* Neucha only has
+     one real weight: 400 */
+
+  --font-weight-ui:
+    400;
 
 
   /* =====================
@@ -205,7 +203,7 @@ b {
      STATUS COLORS
 
      Shared by forms,
-     alerts and system states.
+     alerts and system states
      ===================== */
 
   --color-status-error:
@@ -222,6 +220,7 @@ b {
 
   --color-status-info:
     var(--color-brand-green);
+
 
   /* =====================
      GLOBAL SCROLLBAR
@@ -271,7 +270,7 @@ b {
 
 
   /* Compatibility with the
-     previous footer stylesheet. */
+     previous footer stylesheet */
 
   --color-footer-bg:
     var(--color-footer-background);
@@ -284,21 +283,15 @@ b {
 
 .font-ui,
 .font-heading {
-  font-family:
-    var(--font-ui);
-
-  font-weight:
-    var(--font-weight-semibold);
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-ui);
 }
 
 
 .font-editorial,
 .font-body {
-  font-family:
-    var(--font-main);
-
-  font-weight:
-    var(--font-weight-medium);
+  font-family: var(--font-main);
+  font-weight: var(--font-weight-regular);
 }
 
 
@@ -312,20 +305,10 @@ h3,
 h4,
 h5,
 h6 {
-  font-family:
-    var(--font-ui);
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-ui);
 
-  font-weight:
-    var(--font-weight-semibold);
-
-  text-wrap:
-    balance;
-}
-
-
-a {
-  color:
-    inherit;
+  text-wrap: balance;
 }
 
 
@@ -336,86 +319,6 @@ a {
    Brand colors and typography remain fixed
    across the whole site.
    ================================================== */
-
-
-/* =========================
-   SPRING
-   ========================= */
-
-[data-season='spring'] {
-  --color-surface:
-    #fffdf8;
-
-  --color-surface-soft:
-    #fff8f3;
-
-  --color-footer-background:
-    #f3ddd9;
-
-  --shadow-card:
-    0 6px 18px
-    rgb(90 76 60 / 8%);
-}
-
-
-/* =========================
-   SUMMER
-   ========================= */
-
-[data-season='summer'] {
-  --color-surface:
-    #fffdf4;
-
-  --color-surface-soft:
-    #fbf7df;
-
-  --color-footer-background:
-    #e4edcf;
-
-  --shadow-card:
-    0 6px 18px
-    rgb(70 90 45 / 8%);
-}
-
-
-/* =========================
-   AUTUMN
-   ========================= */
-
-[data-season='autumn'] {
-  --color-surface:
-    #fffdf8;
-
-  --color-surface-soft:
-    #fffaf0;
-
-  --color-footer-background:
-    #efd9d0;
-
-  --shadow-card:
-    0 6px 18px
-    rgb(79 67 38 / 8%);
-}
-
-
-/* =========================
-   WINTER
-   ========================= */
-
-[data-season='winter'] {
-  --color-surface:
-    #fbfdff;
-
-  --color-surface-soft:
-    #f1f6fa;
-
-  --color-footer-background:
-    #dde8ef;
-
-  --shadow-card:
-    0 6px 18px
-    rgb(70 90 110 / 8%);
-}
 
 
 /* ==================================================
@@ -435,8 +338,7 @@ a {
 
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
-  width:
-    10px;
+  width: 10px;
 }
 
 
@@ -450,17 +352,12 @@ html::-webkit-scrollbar-button:vertical:decrement,
 body::-webkit-scrollbar-button:vertical:decrement,
 html::-webkit-scrollbar-button:vertical:increment,
 body::-webkit-scrollbar-button:vertical:increment {
-  display:
-    none;
+  display: none;
 
-  width:
-    0;
+  width: 0;
+  height: 0;
 
-  height:
-    0;
-
-  background:
-    transparent;
+  background: transparent;
 }
 
 
@@ -468,11 +365,9 @@ body::-webkit-scrollbar-button:vertical:increment {
 
 html::-webkit-scrollbar-track,
 body::-webkit-scrollbar-track {
-  margin-block:
-    8px;
+  margin-block: 8px;
 
-  background:
-    transparent;
+  background: transparent;
 }
 
 
@@ -480,21 +375,13 @@ body::-webkit-scrollbar-track {
 
 html::-webkit-scrollbar-thumb,
 body::-webkit-scrollbar-thumb {
-  min-height:
-    44px;
+  min-height: 44px;
 
-  border:
-    2px solid
-    transparent;
+  border: 2px solid transparent;
+  border-radius: 999px;
 
-  border-radius:
-    999px;
-
-  background:
-    var(--color-scrollbar);
-
-  background-clip:
-    padding-box;
+  background: var(--color-scrollbar);
+  background-clip: padding-box;
 }
 
 
@@ -502,11 +389,8 @@ body::-webkit-scrollbar-thumb {
 
 html::-webkit-scrollbar-thumb:hover,
 body::-webkit-scrollbar-thumb:hover {
-  background:
-    var(--color-scrollbar-hover);
-
-  background-clip:
-    padding-box;
+  background: var(--color-scrollbar-hover);
+  background-clip: padding-box;
 }
 
 
@@ -515,7 +399,7 @@ body::-webkit-scrollbar-thumb:hover {
 
    Firefox supports custom
    scrollbar colors, but not
-   a separate thumb hover color.
+   a separate thumb hover color
    ========================= */
 
 @supports not selector(
@@ -523,8 +407,7 @@ body::-webkit-scrollbar-thumb:hover {
 ) {
   html,
   body {
-    scrollbar-width:
-      thin;
+    scrollbar-width: thin;
 
     scrollbar-color:
       var(--color-scrollbar)

@@ -1,196 +1,36 @@
+/* =========================
+   SEASONAL NAVBAR
+   ========================= */
+
 .seasonal-navbar {
-  position:
-    sticky;
+  position: sticky;
+  top: 0;
 
-  top:
-    0;
+  z-index: 20;
 
-  z-index:
-    20;
+  width: 100%;
 
-  isolation:
-    isolate;
+  overflow: hidden;
 
-  width:
-    100%;
+  padding: 14px 0;
 
-  overflow:
-    hidden;
-
-  padding:
-    14px
-    0;
-
-  /*
-   * Сам navbar остаётся структурным слоем.
-   * Белая маска создаётся отдельно ниже.
-   */
-
-  background:
-    transparent;
-
- 
+  background: transparent;
 }
 
-
-/* =========================
-   WHITE MASK
-
-   Скрывает весь контент,
-   который прокручивается
-   под sticky navbar.
-   ========================= */
-
-.seasonal-navbar::before {
-  content:
-    '';
-
-  position:
-    absolute;
-
-  inset:
-    0;
-
-  z-index:
-    0;
-
-  background:
-    white;
-}
-
-
-/* =========================
-   SEASONAL DECORATION
-
-   Находится поверх белой
-   маски, но под кнопками.
-   ========================= */
-
-.seasonal-navbar__season-layer {
-  position:
-    absolute;
-
-  inset:
-    0;
-
-  z-index:
-    1;
-
-  overflow:
-    hidden;
-
-  pointer-events:
-    none;
-}
-
-
-.seasonal-navbar__season-image {
-  position:
-    absolute;
-
-  width:
-    54px;
-
-  height:
-    54px;
-
-  object-fit:
-    contain;
-
-  animation:
-    navbar-seasonal-drift
-    12s
-    ease-in-out
-    infinite;
-}
-
-
-.seasonal-navbar__season-image--1 {
-  top:
-    -16px;
-
-  left:
-    6%;
-
-  width:
-    62px;
-
-  height:
-    62px;
-
-  animation-delay:
-    -2s;
-}
-
-
-.seasonal-navbar__season-image--2 {
-  top:
-    18px;
-
-  left:
-    34%;
-
-  width:
-    42px;
-
-  height:
-    42px;
-
-  animation-delay:
-    -5s;
-}
-
-
-.seasonal-navbar__season-image--3 {
-  top:
-    -10px;
-
-  right:
-    28%;
-
-  width:
-    66px;
-
-  height:
-    66px;
-
-  animation-delay:
-    -7s;
-}
-
-
-.seasonal-navbar__season-image--4 {
-  top:
-    12px;
-
-  right:
-    5%;
-
-  width:
-    46px;
-
-  height:
-    46px;
-
-  animation-delay:
-    -3s;
-}
 
 
 /* =========================
    MARQUEE VIEWPORT
 
-   Именно viewport получает
-   fade по краям.
+   Only the moving navigation
+   receives the fade mask.
 
-   Важно: fade больше НЕ
-   применяется ко всему nav,
-   иначе белая маска тоже
-   становилась бы прозрачной.
+   The white navbar background
+   itself remains opaque.
    ========================= */
 
 .seasonal-navbar__viewport {
-    position:
+  position:
     relative;
 
   z-index:
@@ -271,6 +111,11 @@
 
 /* =========================
    SEPARATOR
+
+   Small seasonal images
+   between navigation items.
+
+   These stay in the navbar.
    ========================= */
 
 .seasonal-navbar__separator {
@@ -308,16 +153,16 @@
    ========================= */
 
 .seasonal-navbar:hover
-  .seasonal-navbar__track,
+.seasonal-navbar__track,
 .seasonal-navbar:focus-within
-  .seasonal-navbar__track {
+.seasonal-navbar__track {
   animation-play-state:
     paused;
 }
 
 
 /* =========================
-   ANIMATIONS
+   MARQUEE ANIMATION
    ========================= */
 
 @keyframes navbar-marquee {
@@ -332,6 +177,10 @@
   }
 }
 
+
+/* =========================
+   SEPARATOR ANIMATION
+   ========================= */
 
 @keyframes separator-float {
   0%,
@@ -349,37 +198,6 @@
 }
 
 
-@keyframes navbar-seasonal-drift {
-  0% {
-    opacity:
-      0;
-
-    transform:
-      translateY(-8px)
-      rotate(-3deg);
-  }
-
-  15% {
-    opacity:
-      0.48;
-  }
-
-  85% {
-    opacity:
-      0.48;
-  }
-
-  100% {
-    opacity:
-      0;
-
-    transform:
-      translateY(18px)
-      rotate(4deg);
-  }
-}
-
-
 /* =========================
    REDUCED MOTION
    ========================= */
@@ -389,8 +207,7 @@
   reduce
 ) {
   .seasonal-navbar__track,
-  .seasonal-navbar__separator,
-  .seasonal-navbar__season-image {
+  .seasonal-navbar__separator {
     animation:
       none;
   }
@@ -401,7 +218,9 @@
    MOBILE
    ========================= */
 
-@media (max-width: 650px) {
+@media (
+  max-width: 650px
+) {
   .seasonal-navbar__track {
     animation-duration:
       28s;
@@ -418,14 +237,5 @@
     margin:
       0
       7px;
-  }
-
-
-  .seasonal-navbar__season-image {
-    width:
-      42px;
-
-    height:
-      42px;
   }
 }

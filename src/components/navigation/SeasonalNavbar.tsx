@@ -158,40 +158,6 @@ export default function SeasonalNavbar({
     >
 
       {/* =====================
-          SEASONAL LAYER
-          ===================== */}
-
-      <div
-        className="seasonal-navbar__season-layer"
-        aria-hidden="true"
-      >
-        {Array.from({
-          length:
-            4,
-        }).map(
-          (
-            _,
-            index,
-          ) => (
-            <img
-              key={
-                index
-              }
-              src={
-                seasonalImage
-              }
-              alt=""
-              className={`
-                seasonal-navbar__season-image
-                seasonal-navbar__season-image--${index + 1}
-              `}
-            />
-          ),
-        )}
-      </div>
-
-
-      {/* =====================
           MARQUEE VIEWPORT
           ===================== */}
 
