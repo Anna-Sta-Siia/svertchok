@@ -1,7 +1,7 @@
 import {
   useEffect,
   useState,
-  type FormEvent,
+  type SubmitEvent,
 } from 'react'
 
 import Button from './ui/Button'
@@ -35,6 +35,13 @@ type ContactFormProps = {
   onDirtyChange?: (
     isDirty: boolean,
   ) => void
+}
+
+
+type ContactResponse = {
+  success: boolean
+  message: string
+  mailSent?: boolean
 }
 
 
@@ -335,11 +342,6 @@ export default function ContactForm({
     )
 
 
-    /*
-     * Selecting a topic is an explicit
-     * interaction, so validation may
-     * update immediately
-     */
     const error =
       validateContactField(
         'subject',
@@ -409,7 +411,7 @@ export default function ContactForm({
 
   async function handleSubmit(
     event:
-      FormEvent<HTMLFormElement>,
+      SubmitEvent<HTMLFormElement>,
   ) {
     event.preventDefault()
 
@@ -479,26 +481,40 @@ export default function ContactForm({
       )
 
 
-      /*
-       * Temporary simulation
-       *
-       * CMS / backend request
-       * will replace this block
-       */
-      await new Promise<void>(
-        (resolve) => {
-          window.setTimeout(
-            resolve,
-            900,
-          )
-        },
-      )
+      const response =
+        await fetch(
+          '/api/contact.php',
+          {
+            method:
+              'POST',
+
+            headers: {
+              'Content-Type':
+                'application/json',
+            },
+
+            body:
+              JSON.stringify(
+                normalizedData,
+              ),
+          },
+        )
 
 
-      console.info(
-        'Contact form ready to send',
-        normalizedData,
-      )
+      const data =
+        await response
+          .json() as ContactResponse
+
+
+      if (
+        !response.ok ||
+        !data.success
+      ) {
+        throw new Error(
+          data.message ||
+          'Не удалось отправить сообщение',
+        )
+      }
 
 
       setFormData(
@@ -520,9 +536,13 @@ export default function ContactForm({
       setIsSuccess(
         true,
       )
-    } catch {
+    } catch (
+      requestError
+    ) {
       setSubmitError(
-        'Не удалось отправить сообщение, попробуйте ещё раз',
+        requestError instanceof Error
+          ? requestError.message
+          : 'Не удалось отправить сообщение, попробуйте ещё раз',
       )
     } finally {
       setIsSubmitting(
@@ -549,8 +569,8 @@ export default function ContactForm({
         </h3>
 
         <p>
-          Ваше письмо отправлено
-          Сверчку
+          Ваше сообщение получено
+          Сверчком
         </p>
 
         <p className="contact-form__success-note">
