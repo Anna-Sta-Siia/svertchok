@@ -36,3 +36,4 @@ jobs:
         with:
           name: sverchok-dist
           path: dist/
+          include-hidden-files: true
