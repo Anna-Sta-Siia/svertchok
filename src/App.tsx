@@ -12,66 +12,9 @@ import IssuePage from './pages/IssuePage'
 import AuthorsPage from './pages/AuthorsPage'
 import AuthorPage from './pages/AuthorPage'
 import InterviewsPage from './pages/InterviewsPage'
+import QuestionsPage from './pages/QuestionsPage'
 import PresentationPage from './pages/PresentationPage'
-
-
-function QuestionsComingSoon() {
-  return (
-    <main
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: '60vh',
-        padding: '48px 24px',
-        textAlign: 'center',
-      }}
-    >
-      <section
-        style={{
-          maxWidth: '680px',
-        }}
-      >
-        <h1
-          style={{
-            margin: '0 0 20px',
-            color: 'var(--color-text)',
-            fontFamily: 'var(--font-ui)',
-            fontSize: 'clamp(2rem, 5vw, 3.2rem)',
-            fontWeight: 500,
-          }}
-        >
-          Дом Сверчка ещё достраивается
-        </h1>
-
-        <p
-          style={{
-            margin: 0,
-            color: 'var(--color-text)',
-            fontFamily: 'var(--font-main)',
-            fontSize: 'clamp(1rem, 2vw, 1.2rem)',
-            lineHeight: 1.7,
-          }}
-        >
-          Совсем скоро здесь можно будет
-          задавать вопросы Сверчку и
-          находить новые интересные ответы.
-        </p>
-
-        <p
-          style={{
-            margin: '14px 0 0',
-            color: 'var(--color-accent)',
-            fontFamily: 'var(--font-ui)',
-            fontSize: '1.2rem',
-          }}
-        >
-          Загляните к нам чуть позже!
-        </p>
-      </section>
-    </main>
-  )
-}
+import NotFoundPage from './pages/NotFoundPage'
 
 
 export default function App() {
@@ -80,10 +23,6 @@ export default function App() {
 
       {/* =====================
           PRESENTATION
-
-          Intentionally outside
-          MainLayout:
-          no header / navbar / footer.
           ===================== */}
 
       <Route
@@ -135,7 +74,17 @@ export default function App() {
 
         <Route
           path="/questions"
-          element={<QuestionsComingSoon />}
+          element={<QuestionsPage />}
+        />
+
+
+        {/* =====================
+            404
+            ===================== */}
+
+        <Route
+          path="*"
+          element={<NotFoundPage />}
         />
 
       </Route>

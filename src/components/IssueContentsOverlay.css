@@ -3,20 +3,35 @@
    ========================= */
 
 .issue-contents-overlay {
-  --overlay-nav-offset: 92px;
+  --overlay-nav-offset:
+    92px;
 
-  position: fixed;
+  position:
+    fixed;
 
-  top: var(--overlay-nav-offset);
-  right: 0;
-  bottom: 0;
-  left: 0;
+  top:
+    var(--overlay-nav-offset);
 
-  z-index: 100;
+  right:
+    0;
 
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  bottom:
+    0;
+
+  left:
+    0;
+
+  z-index:
+    100;
+
+  display:
+    flex;
+
+  align-items:
+    flex-start;
+
+  justify-content:
+    center;
 
   padding:
     24px
@@ -24,39 +39,54 @@
     20px;
 }
 
+
 /* =========================
    BACKDROP
    ========================= */
 
 .issue-contents-overlay__backdrop {
-  position: absolute;
-  inset: 0;
+  position:
+    absolute;
 
-  border: 0;
+  inset:
+    0;
+
+  border:
+    0;
 
   background:
     rgb(45 40 25 / 34%);
 
-  backdrop-filter: blur(3px);
+  backdrop-filter:
+    blur(3px);
 
-  cursor: pointer;
+  cursor:
+    pointer;
 }
+
 
 /* =========================
    PANEL
    ========================= */
 
 .issue-contents-overlay__panel {
-  position: relative;
-  z-index: 1;
+  position:
+    relative;
 
-  display: flex;
-  flex-direction: column;
+  z-index:
+    1;
 
-  width: min(
-    1120px,
-    100%
-  );
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  width:
+    min(
+      1120px,
+      100%
+    );
 
   max-height:
     calc(
@@ -65,23 +95,23 @@
       44px
     );
 
-  overflow: hidden;
+  overflow:
+    hidden;
 
-  border: 1px solid
+  border:
+    1px
+    solid
     color-mix(
       in srgb,
-      var(--color-text) 8%,
+      var(--color-logo-green) 10%,
       transparent
     );
 
-  border-radius: 24px;
+  border-radius:
+    24px;
 
   background:
-    color-mix(
-      in srgb,
-      var(--color-surface) 97%,
-      transparent
-    );
+    var(--color-surface);
 
   box-shadow:
     0
@@ -90,75 +120,105 @@
     rgb(40 35 20 / 22%);
 }
 
+
 /* =========================
    HEADER
    ========================= */
 
 .issue-contents-overlay__top {
-  flex: 0 0 auto;
+  flex:
+    0
+    0
+    auto;
 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display:
+    flex;
 
-  gap: 24px;
+  align-items:
+    center;
 
-  min-height: 92px;
+  justify-content:
+    space-between;
+
+  gap:
+    24px;
+
+  min-height:
+    92px;
 
   padding:
     12px
     24px;
 
-  border-bottom: 1px solid
+  border-bottom:
+    1px
+    solid
     color-mix(
       in srgb,
-      var(--color-text) 10%,
+      var(--color-accent) 14%,
       transparent
     );
 
   background:
-    color-mix(
-      in srgb,
-      var(--color-surface) 98%,
-      transparent
-    );
+    var(--color-surface);
 }
+
 
 /* LEFT SIDE:
    mini cover + issue meta + title */
 
 .issue-contents-overlay__header-content {
-  display: flex;
-  align-items: center;
+  display:
+    flex;
 
-  gap: 22px;
+  align-items:
+    center;
 
-  min-width: 0;
+  gap:
+    22px;
+
+  min-width:
+    0;
 }
+
 
 /* =========================
    ISSUE META
    ========================= */
 
 .issue-contents-overlay__issue {
-  display: flex;
-  align-items: center;
+  display:
+    flex;
 
-  gap: 14px;
+  align-items:
+    center;
 
-  min-width: 0;
-  flex-shrink: 0;
+  gap:
+    14px;
+
+  min-width:
+    0;
+
+  flex-shrink:
+    0;
 }
 
+
 .issue-contents-overlay__cover {
-  width: 46px;
-  height: 62px;
+  width:
+    46px;
 
-  flex-shrink: 0;
+  height:
+    62px;
 
-  object-fit: cover;
+  flex-shrink:
+    0;
 
-  border-radius: 6px;
+  object-fit:
+    cover;
+
+  border-radius:
+    6px;
 
   box-shadow:
     0
@@ -167,64 +227,67 @@
     rgb(40 35 20 / 12%);
 }
 
+
 .issue-contents-overlay__meta {
-  min-width: 0;
+  min-width:
+    0;
 }
+
 
 .issue-contents-overlay__number {
   margin:
-    0
-    0
-    3px;
+    0;
 
-  color: var(--color-accent);
+  color:
+    var(--color-accent);
 
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size:
+    0.9rem;
 
-  letter-spacing: 0.04em;
+  font-weight:
+    600;
+
+  letter-spacing:
+    0.04em;
 }
 
-.issue-contents-overlay__issue-title {
-  margin: 0;
-
-  overflow: hidden;
-
-  color: var(--color-text);
-
-  font-size: 1.05rem;
-  font-weight: 500;
-
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 
 /* =========================
    DIVIDER
    ========================= */
 
 .issue-contents-overlay__divider {
-  width: 1px;
-  height: 42px;
+  width:
+    1px;
 
-  flex-shrink: 0;
+  height:
+    42px;
+
+  flex-shrink:
+    0;
 
   background:
     color-mix(
       in srgb,
-      var(--color-text) 14%,
+      var(--color-accent) 18%,
       transparent
     );
 }
 
+
 /* =========================
-   "СОДЕРЖАНИЕ НОМЕРА"
+   HEADING
    ========================= */
 
 .issue-contents-overlay__heading {
-  margin: 0;
+  margin:
+    0;
 
-  color: var(--color-text);
+  color:
+    var(--color-logo-green);
+
+  font-family:
+    var(--font-ui);
 
   font-size:
     clamp(
@@ -233,176 +296,162 @@
       1.8rem
     );
 
-  font-weight: 500;
-  line-height: 1.1;
+  font-weight:
+    500;
 
-  white-space: nowrap;
+  line-height:
+    1.1;
+
+  white-space:
+    nowrap;
 }
+
 
 /* =========================
    CLOSE BUTTON
    ========================= */
 
 .issue-contents-overlay__close {
-  display: grid;
-  place-items: center;
+  display:
+    grid;
 
-  width: 42px;
-  height: 42px;
+  place-items:
+    center;
 
-  flex-shrink: 0;
+  width:
+    42px;
 
-  padding: 0;
+  height:
+    42px;
 
-  border: 1px solid
+  flex-shrink:
+    0;
+
+  padding:
+    0;
+
+  border:
+    1px
+    solid
     color-mix(
       in srgb,
-      var(--color-text) 10%,
+      var(--color-logo-green) 18%,
       transparent
     );
 
-  border-radius: 50%;
+  border-radius:
+    50%;
 
   background:
-    color-mix(
-      in srgb,
-      var(--color-surface-soft) 75%,
-      transparent
-    );
+    transparent;
 
-  color: var(--color-text);
+  color:
+    var(--color-logo-green);
 
-  font: inherit;
-  font-size: 1.55rem;
-  line-height: 1;
+  font:
+    inherit;
 
-  cursor: pointer;
+  font-size:
+    1.55rem;
+
+  line-height:
+    1;
+
+  cursor:
+    pointer;
 
   transition:
-    transform var(--transition-default),
-    background var(--transition-default),
-    border-color var(--transition-default);
+    transform
+      var(--transition-default),
+    color
+      var(--transition-default),
+    border-color
+      var(--transition-default);
 }
 
-.issue-contents-overlay__close:hover {
-  transform: rotate(90deg);
 
-  border-color:
-    color-mix(
-      in srgb,
-      var(--color-accent) 30%,
-      transparent
-    );
+@media (
+  hover: hover
+) and (
+  pointer: fine
+) {
+  .issue-contents-overlay__close:hover {
+    transform:
+      rotate(90deg);
 
-  background:
-    color-mix(
-      in srgb,
-      var(--color-secondary) 15%,
-      var(--color-surface)
-    );
+    border-color:
+      var(--color-accent);
+
+    color:
+      var(--color-accent);
+  }
 }
+
 
 .issue-contents-overlay__close:focus-visible {
-  outline: 2px solid
+  outline:
+    2px
+    solid
     var(--color-accent);
 
-  outline-offset: 3px;
+  outline-offset:
+    3px;
 }
+
 
 /* =========================
    SCROLLABLE BODY
+
+   Scrollbar styling is shared
+   through .brand-scrollbar and
+   useBrandScrollbar().
    ========================= */
 
 .issue-contents-overlay__body {
-  min-height: 0;
-  flex: 1 1 auto;
+  min-height:
+    0;
 
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  flex:
+    1
+    1
+    auto;
 
-  scrollbar-gutter: stable;
+  overflow-x:
+    hidden;
+
+  overflow-y:
+    auto;
+
+  overscroll-behavior:
+    contain;
+
+  scrollbar-gutter:
+    stable;
 
   padding:
     28px
     34px
     56px;
-
-  scrollbar-width: auto;
-
-  scrollbar-color:
-    color-mix(
-      in srgb,
-      var(--color-accent) 65%,
-      var(--color-text)
-    )
-    color-mix(
-      in srgb,
-      var(--color-text) 8%,
-      transparent
-    );
 }
 
-/* =========================
-   SCROLLBAR
-   Chrome / Edge / Safari
-   ========================= */
-
-.issue-contents-overlay__body::-webkit-scrollbar {
-  width: 12px;
-}
-
-.issue-contents-overlay__body::-webkit-scrollbar-track {
-  margin-block: 8px;
-
-  border-radius: 999px;
-
-  background:
-    color-mix(
-      in srgb,
-      var(--color-text) 8%,
-      transparent
-    );
-}
-
-.issue-contents-overlay__body::-webkit-scrollbar-thumb {
-  border: 3px solid transparent;
-
-  border-radius: 999px;
-
-  background:
-    color-mix(
-      in srgb,
-      var(--color-accent) 62%,
-      var(--color-text)
-    );
-
-  background-clip: padding-box;
-}
-
-.issue-contents-overlay__body::-webkit-scrollbar-thumb:hover {
-  background:
-    color-mix(
-      in srgb,
-      var(--color-accent) 80%,
-      var(--color-text)
-    );
-
-  background-clip: padding-box;
-}
 
 /* =========================
    TABLET
    ========================= */
 
-@media (max-width: 900px) {
+@media (
+  max-width: 900px
+) {
   .issue-contents-overlay {
-    --overlay-nav-offset: 88px;
+    --overlay-nav-offset:
+      88px;
 
     padding:
       18px
       20px
       16px;
   }
+
 
   .issue-contents-overlay__panel {
     max-height:
@@ -413,17 +462,22 @@
       );
   }
 
+
   .issue-contents-overlay__top {
-    gap: 18px;
+    gap:
+      18px;
 
     padding:
       10px
       18px;
   }
 
+
   .issue-contents-overlay__header-content {
-    gap: 16px;
+    gap:
+      16px;
   }
+
 
   .issue-contents-overlay__body {
     padding:
@@ -433,19 +487,26 @@
   }
 }
 
+
 /* =========================
    MOBILE
    ========================= */
 
-@media (max-width: 650px) {
+@media (
+  max-width: 650px
+) {
   .issue-contents-overlay {
-    --overlay-nav-offset: 76px;
+    --overlay-nav-offset:
+      76px;
 
-    padding: 8px;
+    padding:
+      8px;
   }
 
+
   .issue-contents-overlay__panel {
-    width: 100%;
+    width:
+      100%;
 
     max-height:
       calc(
@@ -454,58 +515,71 @@
         16px
       );
 
-    border-radius: 18px;
+    border-radius:
+      18px;
   }
 
-  .issue-contents-overlay__top {
-    min-height: 76px;
 
-    gap: 12px;
+  .issue-contents-overlay__top {
+    min-height:
+      76px;
+
+    gap:
+      12px;
 
     padding:
       8px
       12px;
   }
 
+
   .issue-contents-overlay__header-content {
-    gap: 12px;
+    gap:
+      12px;
   }
+
 
   .issue-contents-overlay__cover {
-    width: 38px;
-    height: 52px;
+    width:
+      38px;
+
+    height:
+      52px;
   }
+
 
   .issue-contents-overlay__number {
-    font-size: 0.8rem;
+    font-size:
+      0.8rem;
   }
 
-  /*
-   * Sur petit écran :
-   * on garde le numéro,
-   * mais on retire "Сверчок"
-   * pour économiser la place.
-   */
-  .issue-contents-overlay__issue-title {
-    display: none;
-  }
 
   .issue-contents-overlay__divider {
-    height: 32px;
+    height:
+      32px;
   }
+
 
   .issue-contents-overlay__heading {
-    font-size: 1.15rem;
+    font-size:
+      1.15rem;
 
-    white-space: normal;
+    white-space:
+      normal;
   }
+
 
   .issue-contents-overlay__close {
-    width: 38px;
-    height: 38px;
+    width:
+      38px;
 
-    font-size: 1.4rem;
+    height:
+      38px;
+
+    font-size:
+      1.4rem;
   }
+
 
   .issue-contents-overlay__body {
     padding:

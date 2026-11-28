@@ -57,7 +57,14 @@
 
 .site-header--hero
 .site-header__shell {
-  min-height: 220px;
+  grid-template-columns:
+    auto
+    auto
+    minmax(130px, 1fr);
+
+  min-height: 300px;
+
+  column-gap: 30px;
 }
 
 
@@ -87,14 +94,9 @@
 
 .site-header--hero
 .site-header__center {
-  transform:
-    translateX(
-      clamp(
-        -115px,
-        -6vw,
-        -60px
-      )
-    );
+  justify-self: start;
+
+  transform: none;
 }
 
 
@@ -112,7 +114,7 @@
 
 .site-header--compact
 .site-header__shell {
-  min-height: 82px;
+  min-height: 112px;
 }
 
 
@@ -159,7 +161,7 @@
 
 .site-header--compact
 .site-header__mascot {
-  width: 74px;
+  width: 130px;
 }
 
 
@@ -218,7 +220,7 @@
 .site-header__kicker {
   width:
     min(
-      560px,
+      760px,
       100%
     );
 
@@ -232,17 +234,17 @@
 
   font-size:
     clamp(
-      0.88rem,
-      1.1vw,
-      1rem
+      1.65rem,
+      2vw,
+      2rem
     );
 
   font-weight:
     var(--font-weight-ui);
 
-  line-height: 1.45;
+  line-height: 1.3;
 
-  letter-spacing: 0.035em;
+  letter-spacing: 0.025em;
 
   text-align: center;
 
@@ -274,7 +276,7 @@
 
   justify-content: center;
 
-  gap: 6px;
+  gap: 8px;
 }
 
 
@@ -283,7 +285,7 @@
 
   width: auto;
 
-  height: 74px;
+  height: 111px;
 
   object-fit: contain;
 
@@ -339,7 +341,7 @@
 .site-header__compact-title {
   display: block;
 
-  width: 210px;
+  width: 394px;
 
   height: auto;
 
@@ -733,6 +735,42 @@
   }
 
 
+  .site-header--hero
+  .site-header__shell {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr)
+      auto;
+
+    min-height:
+      240px;
+
+    column-gap:
+      22px;
+  }
+
+
+  .site-header--hero
+  .site-header__kicker {
+    font-size:
+      clamp(
+        1.12rem,
+        2.2vw,
+        1.4rem
+      );
+
+    line-height:
+      1.35;
+  }
+
+
+  .site-header--compact
+  .site-header__shell {
+    min-height:
+      98px;
+  }
+
+
   .site-header__mascot {
     width: 125px;
   }
@@ -751,24 +789,27 @@
 
   .site-header--hero
   .site-header__center {
+    justify-self:
+      start;
+
     transform:
-      translateX(-48px);
+      none;
   }
 
 
   .site-header--compact
   .site-header__mascot {
-    width: 60px;
+    width: 90px;
   }
 
 
   .site-header__hero-letter {
-    height: 61px;
+    height: 76px;
   }
 
 
   .site-header__compact-title {
-    width: 172px;
+    width: 322px;
   }
 
 
@@ -866,7 +907,7 @@
 
 
   .site-header__hero-letter {
-    height: 46px;
+    height: 48px;
   }
 
 
@@ -876,9 +917,15 @@
 
 
   .site-header__kicker {
-    font-size: 0.76rem;
+    font-size:
+      clamp(
+        0.84rem,
+        2.4vw,
+        0.96rem
+      );
 
-    line-height: 1.45;
+    line-height:
+      1.4;
   }
 
 
@@ -952,12 +999,12 @@
 
   .site-header--compact
   .site-header__mascot {
-    width: 42px;
+    width: 63px;
   }
 
 
   .site-header__compact-title {
-    width: 124px;
+    width: 210px;
   }
 
 
@@ -1004,7 +1051,7 @@
   .site-header--hero
   .site-header__shell {
     grid-template-columns:
-      64px
+      auto
       minmax(0, 1fr);
 
     grid-template-areas:
@@ -1044,9 +1091,9 @@
   .site-header__hero-letter {
     height:
       clamp(
-        32px,
-        9.5vw,
-        37px
+        34px,
+        9.8vw,
+        40px
       );
   }
 
@@ -1059,12 +1106,12 @@
   .site-header__kicker {
     font-size:
       clamp(
-        0.64rem,
-        2.8vw,
-        0.7rem
+        0.72rem,
+        3vw,
+        0.82rem
       );
 
-    line-height: 1.4;
+    line-height: 1.35;
   }
 
 
@@ -1106,12 +1153,581 @@
 
   .site-header--compact
   .site-header__mascot {
-    width: 36px;
+    width: 54px;
   }
 
 
   .site-header__compact-title {
-    width: 102px;
+    width: 165px;
+  }
+}
+
+
+/* =========================
+   VERY SMALL MOBILE
+
+   Compact header keeps
+   the larger identity,
+   but reduces it just enough
+   to avoid collisions with
+   the unchanged icon rail.
+   ========================= */
+
+@media (
+  max-width: 380px
+) {
+  .site-header--compact
+  .site-header__mascot {
+    width: 42px;
+  }
+
+
+  .site-header__compact-title {
+    width: 125px;
+  }
+}
+
+
+/* ==================================================
+   FINAL RESPONSIVE HEADER BEHAVIOUR
+
+   HERO
+   - mascot keeps its existing size rules
+   - title and kicker shrink before collisions happen
+   - icon rail stays vertical on the right down to 561px
+   - below 560px the icon rail moves to a second row
+
+   COMPACT
+   - desktop/tablet remain one row while there is room
+   - below 560px: mascot + title on row 1
+     and actions on row 2
+   ================================================== */
+
+
+/* =========================
+   HERO — NARROW TABLET
+   ========================= */
+
+@media (
+  min-width: 701px
+) and (
+  max-width: 900px
+) {
+  .site-header--hero
+  .site-header__shell {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr)
+      auto;
+
+    column-gap:
+      16px;
+  }
+
+
+  .site-header--hero
+  .site-header__center {
+    min-width:
+      0;
+
+    justify-self:
+      start;
+
+    gap:
+      16px;
+  }
+
+
+  .site-header--hero
+  .site-header__hero-title {
+    gap:
+      5px;
+  }
+
+
+  .site-header--hero
+  .site-header__hero-letter {
+    height:
+      clamp(
+        56px,
+        8vw,
+        70px
+      );
+  }
+
+
+  .site-header--hero
+  .site-header__kicker {
+    width:
+      min(
+        100%,
+        560px
+      );
+
+    font-size:
+      clamp(
+        0.98rem,
+        2vw,
+        1.18rem
+      );
+
+    line-height:
+      1.35;
+  }
+
+
+  .site-header--hero
+  .site-header__rail {
+    flex-direction:
+      column;
+
+    justify-self:
+      end;
+
+    gap:
+      5px;
+
+    width:
+      auto;
+
+    margin-top:
+      0;
+  }
+}
+
+
+/* =========================
+   HERO — LARGE MOBILE
+
+   Keep actions at the side
+   while the screen still has
+   enough horizontal room.
+   ========================= */
+
+@media (
+  min-width: 561px
+) and (
+  max-width: 700px
+) {
+  .site-header--hero
+  .site-header__shell {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr)
+      auto;
+
+    grid-template-areas:
+      "mascot center rail";
+
+    align-items:
+      center;
+
+    min-height:
+      210px;
+
+    column-gap:
+      14px;
+
+    row-gap:
+      0;
+  }
+
+
+  .site-header--hero
+  .site-header__mascot-link {
+    align-self:
+      center;
+  }
+
+
+  .site-header--hero
+  .site-header__center {
+    min-width:
+      0;
+
+    align-self:
+      center;
+
+    justify-self:
+      start;
+
+    gap:
+      14px;
+
+    transform:
+      none;
+  }
+
+
+  .site-header--hero
+  .site-header__hero-title {
+    gap:
+      4px;
+  }
+
+
+  .site-header--hero
+  .site-header__hero-letter {
+    height:
+      clamp(
+        44px,
+        7.3vw,
+        52px
+      );
+  }
+
+
+  .site-header--hero
+  .site-header__kicker {
+    width:
+      min(
+        100%,
+        450px
+      );
+
+    font-size:
+      clamp(
+        0.8rem,
+        2.2vw,
+        0.95rem
+      );
+
+    line-height:
+      1.35;
+  }
+
+
+  .site-header--hero
+  .site-header__rail {
+    grid-area:
+      rail;
+
+    flex-direction:
+      column;
+
+    align-items:
+      center;
+
+    justify-content:
+      center;
+
+    justify-self:
+      end;
+
+    gap:
+      5px;
+
+    width:
+      auto;
+
+    margin-top:
+      0;
+  }
+}
+
+
+/* =========================
+   HERO — SMALL MOBILE
+
+   Only here do the actions
+   move below the identity.
+   ========================= */
+
+@media (
+  max-width: 560px
+) {
+  .site-header--hero
+  .site-header__shell {
+    grid-template-columns:
+      64px
+      minmax(0, 1fr);
+
+    grid-template-areas:
+      "mascot center"
+      "rail rail";
+
+    align-items:
+      center;
+
+    min-height:
+      auto;
+
+    column-gap:
+      8px;
+
+    row-gap:
+      12px;
+  }
+
+
+  .site-header--hero
+  .site-header__center {
+    min-width:
+      0;
+
+    justify-self:
+      center;
+
+    gap:
+      10px;
+  }
+
+
+  .site-header--hero
+  .site-header__hero-letter {
+    height:
+      clamp(
+        32px,
+        8.5vw,
+        40px
+      );
+  }
+
+
+  .site-header--hero
+  .site-header__hero-title {
+    gap:
+      2px;
+  }
+
+
+  .site-header--hero
+  .site-header__kicker {
+    width:
+      100%;
+
+    font-size:
+      clamp(
+        0.68rem,
+        2.8vw,
+        0.8rem
+      );
+
+    line-height:
+      1.35;
+  }
+
+
+  .site-header--hero
+  .site-header__rail {
+    grid-area:
+      rail;
+
+    flex-direction:
+      row;
+
+    justify-self:
+      center;
+
+    justify-content:
+      center;
+
+    gap:
+      9px;
+
+    width:
+      auto;
+
+    margin-top:
+      0;
+  }
+}
+
+
+/* =========================
+   COMPACT — TWO ROWS
+
+   Row 1:
+   mascot + title
+
+   Row 2:
+   actions centred below
+   ========================= */
+
+@media (
+  max-width: 560px
+) {
+  .site-header--compact {
+    padding:
+      10px
+      0
+      14px;
+  }
+
+
+  .site-header--compact
+  .site-header__shell {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+
+    grid-template-areas:
+      "mascot center"
+      "rail rail";
+
+    align-items:
+      center;
+
+    min-height:
+      auto;
+
+    column-gap:
+      12px;
+
+    row-gap:
+      12px;
+  }
+
+
+  .site-header--compact
+  .site-header__mascot-link {
+    align-self:
+      center;
+  }
+
+
+  .site-header--compact
+  .site-header__center {
+    min-width:
+      0;
+
+    justify-self:
+      start;
+
+    align-self:
+      center;
+  }
+
+
+  .site-header--compact
+  .site-header__mascot {
+    width:
+      clamp(
+        44px,
+        11vw,
+        56px
+      );
+  }
+
+
+  .site-header__compact-title {
+    width:
+      clamp(
+        145px,
+        40vw,
+        205px
+      );
+
+    max-width:
+      100%;
+  }
+
+
+  .site-header--compact
+  .site-header__rail {
+    grid-area:
+      rail;
+
+    flex-direction:
+      row;
+
+    justify-self:
+      center;
+
+    justify-content:
+      center;
+
+    gap:
+      7px;
+
+    width:
+      auto;
+  }
+
+
+  .site-header--compact
+  .site-header__icon-link {
+    width:
+      29px;
+
+    height:
+      29px;
+  }
+
+
+  .site-header--compact
+  .site-header__icon-image {
+    width:
+      23px;
+
+    height:
+      23px;
+  }
+}
+
+
+/* =========================
+   COMPACT — VERY SMALL
+   ========================= */
+
+@media (
+  max-width: 380px
+) {
+  .site-header--compact
+  .site-header__shell {
+    grid-template-columns:
+      42px
+      minmax(0, 1fr);
+
+    column-gap:
+      8px;
+
+    row-gap:
+      10px;
+  }
+
+
+  .site-header--compact
+  .site-header__mascot {
+    width:
+      42px;
+  }
+
+
+  .site-header__compact-title {
+    width:
+      clamp(
+        122px,
+        39vw,
+        148px
+      );
+  }
+
+
+  .site-header--compact
+  .site-header__rail {
+    gap:
+      5px;
+  }
+
+
+  .site-header--compact
+  .site-header__icon-link {
+    width:
+      27px;
+
+    height:
+      27px;
+  }
+
+
+  .site-header--compact
+  .site-header__icon-image {
+    width:
+      22px;
+
+    height:
+      22px;
   }
 }
 

@@ -11,28 +11,6 @@ import titleSvertchok from '../assets/images/title-svertchok.png'
 import './AboutPage.css'
 
 
-const JOIN_EMAIL =
-  'boukovki@hotmail.com'
-
-
-const JOIN_SUBJECT =
-  'Хочу присоединиться к ассоциации «Буковки»'
-
-
-const JOIN_BODY =
-  `Здравствуйте!
-
-Я хотел(а) бы присоединиться к ассоциации «Буковки» и узнать больше о возможности участия в ваших проектах`
-
-
-const JOIN_MAILTO =
-  `mailto:${JOIN_EMAIL}?subject=${encodeURIComponent(
-    JOIN_SUBJECT,
-  )}&body=${encodeURIComponent(
-    JOIN_BODY,
-  )}`
-
-
 export default function AboutPage() {
   return (
     <article className="about-page">
@@ -210,24 +188,22 @@ export default function AboutPage() {
           ===================== */}
 
       <section className="about-page__join">
-  
 
-          <p className="about-page__join">
-            Хотите участвовать
-            в проектах «Буковок»,
-            предложить идею
-            или помочь нам?
-          </p>
+        <p className="about-page__join-text">
+          Хотите участвовать
+          в проектах «Буковок»,
+          предложить идею
+          или помочь нам?
+        </p>
 
 
         <Button
           variant="secondary"
-          href={
-            JOIN_MAILTO
-          }
+          to="#contact"
         >
           Присоединиться →
         </Button>
+
       </section>
 
     </article>
