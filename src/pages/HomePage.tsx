@@ -182,9 +182,7 @@ export default function HomePage() {
           ===================== */}
 
       <section className="home-connect">
-        <SubscriptionCard
-          to="/subscription"
-        />
+       <SubscriptionCard />
 
         <ContactCard />
       </section>

@@ -456,6 +456,41 @@ export function normalizeContactEmail(
 }
 
 
+export function validateEmail(
+  value: string,
+): string | undefined {
+  const email =
+    normalizeContactEmail(
+      value,
+    )
+
+
+  if (!email) {
+    return 'Пожалуйста, укажите e-mail'
+  }
+
+
+  if (
+    email.length >
+    CONTACT_LIMITS.emailMax
+  ) {
+    return `E-mail не должен превышать ${CONTACT_LIMITS.emailMax} символов`
+  }
+
+
+  if (
+    !EMAIL_RE.test(
+      email,
+    )
+  ) {
+    return 'E-mail должен содержать символ @ и домен, например name@example.com'
+  }
+
+
+  return undefined
+}
+
+
 export function normalizeContactMessage(
   value: string,
 ) {
@@ -480,11 +515,6 @@ export function validateContactField(
   const name =
     normalizeContactName(
       input.name,
-    )
-
-  const email =
-    normalizeContactEmail(
-      input.email,
     )
 
   const message =
@@ -562,21 +592,9 @@ export function validateContactField(
     field ===
     'email'
   ) {
-    if (!email) {
-      return 'Пожалуйста, укажите e-mail'
-    }
-
-
-    if (
-      !EMAIL_RE.test(
-        email,
-      )
-    ) {
-      return 'E-mail должен содержать символ @ и домен, например name@example.com'
-    }
-
-
-    return undefined
+    return validateEmail(
+      input.email,
+    )
   }
 
 

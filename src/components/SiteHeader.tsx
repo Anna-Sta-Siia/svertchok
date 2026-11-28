@@ -199,8 +199,8 @@ export default function SiteHeader({
               ===================== */}
 
           <div className="site-header__action">
-            <Link
-              to="/subscription"
+            <a
+              href="/#subscription"
               className="site-header__icon-link"
               data-tooltip="Подписаться"
               aria-label="Подписаться на «Сверчок»"
@@ -208,7 +208,7 @@ export default function SiteHeader({
               <HeaderIcon
                 src={subscribeIcon}
               />
-            </Link>
+            </a>
           </div>
 
 
@@ -248,20 +248,21 @@ export default function SiteHeader({
           </a>
 
 
-      {/* =====================
-    CONTACT
-    ===================== */}
+          {/* =====================
+              CONTACT
+              ===================== */}
 
-<Link
-  to="#contact"
-  className="site-header__icon-link"
-  data-tooltip="Написать"
-  aria-label="Написать «Сверчку»"
->
-  <HeaderIcon
-    src={emailIcon}
-  />
-</Link>
+          <Link
+            to="#contact"
+            className="site-header__icon-link"
+            data-tooltip="Написать"
+            aria-label="Написать «Сверчку»"
+          >
+            <HeaderIcon
+              src={emailIcon}
+            />
+          </Link>
+
 
           {/* =====================
               SUPPORT
@@ -281,6 +282,7 @@ export default function SiteHeader({
               />
             </a>
           </div>
+
         </div>
       </div>
     </header>

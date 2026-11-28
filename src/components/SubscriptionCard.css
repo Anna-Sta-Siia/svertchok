@@ -122,13 +122,258 @@ span {
 
 
 /* =========================
+   FORM
+   ========================= */
+
+.subscription-card__form {
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  gap:
+    12px;
+
+  width:
+    100%;
+
+  max-width:
+    420px;
+
+  margin-top:
+    18px;
+}
+
+
+/* =========================
+   LABEL
+   ========================= */
+
+.subscription-card__label {
+  align-self:
+    flex-start;
+
+  color:
+    var(--color-text);
+
+  font-family:
+    var(--font-main);
+
+  font-size:
+    0.95rem;
+
+  font-weight:
+    600;
+
+  line-height:
+    1.3;
+}
+
+
+/* =========================
+   INPUT
+   ========================= */
+
+.subscription-card__input {
+  width:
+    100%;
+
+  min-height:
+    46px;
+
+  padding:
+    9px
+    13px;
+
+  border:
+    1px
+    solid
+    color-mix(
+      in srgb,
+      var(--color-secondary) 24%,
+      transparent
+    );
+
+  border-radius:
+    12px;
+
+  background:
+    color-mix(
+      in srgb,
+      var(--color-surface) 74%,
+      transparent
+    );
+
+  color:
+    var(--color-text);
+
+  font-family:
+    var(--font-main);
+
+  font-size:
+    1rem;
+
+  font-weight:
+    500;
+
+  outline:
+    none;
+
+  transition:
+    border-color
+    160ms
+    ease,
+    box-shadow
+    160ms
+    ease;
+}
+
+
+.subscription-card__input::placeholder {
+  color:
+    color-mix(
+      in srgb,
+      var(--color-text) 48%,
+      transparent
+    );
+}
+
+
+@media (
+  hover: hover
+) and (
+  pointer: fine
+) {
+  .subscription-card__input:hover {
+    border-color:
+      color-mix(
+        in srgb,
+        var(--color-accent) 52%,
+        transparent
+      );
+  }
+}
+
+
+.subscription-card__input:focus {
+  border-color:
+    var(--color-interactive);
+
+  box-shadow:
+    0
+    0
+    0
+    3px
+    color-mix(
+      in srgb,
+      var(--color-interactive) 12%,
+      transparent
+    );
+}
+
+
+.subscription-card__input[
+  aria-invalid='true'
+] {
+  border-color:
+    var(--color-status-error);
+}
+
+
+.subscription-card__input[
+  aria-invalid='true'
+]:focus {
+  box-shadow:
+    0
+    0
+    0
+    3px
+    color-mix(
+      in srgb,
+      var(--color-status-error) 12%,
+      transparent
+    );
+}
+
+
+.subscription-card__input:disabled {
+  cursor:
+    not-allowed;
+
+  opacity:
+    0.65;
+}
+
+
+/* =========================
+   ERROR
+   ========================= */
+
+.subscription-card__error {
+  align-self:
+    flex-start;
+
+  margin:
+    -3px
+    0
+    0;
+
+  color:
+    var(--color-status-error);
+
+  font-size:
+    0.82rem;
+
+  font-weight:
+    600;
+
+  line-height:
+    1.4;
+
+  text-align:
+    left;
+}
+
+
+/* =========================
    ACTION
    ========================= */
 
-.subscription-card
+.subscription-card__form
 .button {
   margin-top:
-    26px;
+    6px;
+}
+
+
+/* =========================
+   SUCCESS
+   ========================= */
+
+.subscription-card__success {
+  margin:
+    4px
+    0
+    0;
+
+  color:
+    var(--color-status-success);
+
+  font-size:
+    0.9rem;
+
+  font-weight:
+    600;
+
+  line-height:
+    1.45;
+
+  text-align:
+    center;
 }
 
 
@@ -162,10 +407,9 @@ span {
   }
 
 
-  .subscription-card
-  .button {
+  .subscription-card__form {
     margin-top:
-      24px;
+      20px;
   }
 }
 
@@ -176,5 +420,18 @@ span {
   .subscription-card__title {
     font-size:
       1.3rem;
+  }
+
+
+  .subscription-card {
+    padding:
+      28px
+      18px;
+  }
+
+
+  .subscription-card__form {
+    max-width:
+      none;
   }
 }
