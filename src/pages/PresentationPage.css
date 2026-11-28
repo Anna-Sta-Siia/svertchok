@@ -1,0 +1,1397 @@
+/* ==================================================
+   PRESENTATION PAGE
+
+   Brand rules:
+   - static text: bottle green / text green
+   - accent: orange
+   - interaction: light green
+   - no extra decorative colors
+   ================================================== */
+
+.presentation-page {
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  justify-content:
+    center;
+
+  width:
+    min(
+      1180px,
+      calc(100% - 40px)
+    );
+
+  min-height:
+    calc(100dvh - 40px);
+
+  margin:
+    0
+    auto;
+
+  padding:
+    36px
+    0
+    28px;
+
+  color:
+    var(--color-text);
+}
+
+
+/* =========================
+   SCENE
+   ========================= */
+
+.presentation-page__scene {
+  width:
+    100%;
+
+  animation:
+    presentation-scene-in
+    320ms
+    ease;
+}
+
+
+@keyframes presentation-scene-in {
+  from {
+    opacity:
+      0;
+
+    transform:
+      translateY(8px);
+  }
+
+  to {
+    opacity:
+      1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+
+/* =========================
+   WELCOME
+   ========================= */
+
+.presentation-page__welcome {
+  display:
+    grid;
+
+  grid-template-columns:
+    minmax(190px, 0.72fr)
+    minmax(0, 1.28fr);
+
+  align-items:
+    center;
+
+  gap:
+    clamp(
+      34px,
+      6vw,
+      84px
+    );
+
+  width:
+    min(
+      980px,
+      100%
+    );
+
+  margin:
+    0
+    auto;
+}
+
+
+.presentation-page__welcome-visual {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+}
+
+
+.presentation-page__mascot {
+  display:
+    block;
+
+  width:
+    min(
+      310px,
+      100%
+    );
+
+  height:
+    auto;
+
+  object-fit:
+    contain;
+}
+
+
+.presentation-page__welcome-content {
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  text-align:
+    center;
+}
+
+
+.presentation-page__eyebrow,
+.presentation-page__step-label {
+  margin:
+    0;
+
+  color:
+    var(--color-logo-green);
+
+  font-family:
+    var(--font-ui);
+
+  font-size:
+    clamp(
+      1rem,
+      1.5vw,
+      1.2rem
+    );
+
+  font-weight:
+    var(--font-weight-ui);
+
+  line-height:
+    1.35;
+
+  letter-spacing:
+    0.035em;
+}
+
+
+.presentation-page__logo {
+  display:
+    block;
+
+  width:
+    min(
+      320px,
+      78%
+    );
+
+  height:
+    auto;
+
+  margin:
+    16px
+    auto
+    26px;
+}
+
+
+/* =========================
+   COMMON HEADER
+   ========================= */
+
+.presentation-page__header {
+  width:
+    min(
+      780px,
+      100%
+    );
+
+  margin:
+    0
+    auto
+    34px;
+
+  text-align:
+    center;
+}
+
+
+.presentation-page__title {
+  margin:
+    0;
+
+  color:
+    var(--color-logo-green);
+
+  font-family:
+    var(--font-ui);
+
+  font-size:
+    clamp(
+      2rem,
+      4vw,
+      3.45rem
+    );
+
+  font-weight:
+    var(--font-weight-ui);
+
+  line-height:
+    1.08;
+
+  text-align:
+    center;
+
+  text-wrap:
+    balance;
+}
+
+
+.presentation-page__eyebrow
++
+.presentation-page__logo
++
+.presentation-page__title {
+  margin-top:
+    0;
+}
+
+
+.presentation-page__lead {
+  width:
+    min(
+      700px,
+      100%
+    );
+
+  margin:
+    22px
+    auto
+    0;
+
+  color:
+    var(--color-text);
+
+  font-family:
+    var(--font-main);
+
+  font-size:
+    clamp(
+      1.15rem,
+      1.6vw,
+      1.38rem
+    );
+
+  font-weight:
+    500;
+
+  line-height:
+    1.62;
+
+  text-align:
+    center;
+
+  text-wrap:
+    balance;
+}
+
+
+.presentation-page__text {
+  margin:
+    14px
+    0
+    0;
+
+  color:
+    var(--color-text-soft);
+
+  font-family:
+    var(--font-main);
+
+  font-size:
+    1.03rem;
+
+  font-weight:
+    500;
+
+  line-height:
+    1.55;
+
+  text-align:
+    center;
+}
+
+
+.presentation-page__single-action {
+  margin-top:
+    30px;
+}
+
+
+.presentation-page__domain {
+  margin:
+    18px
+    0
+    0;
+
+  color:
+    var(--color-accent);
+
+  font-family:
+    var(--font-main);
+
+  font-size:
+    0.88rem;
+
+  font-weight:
+    600;
+
+  letter-spacing:
+    0.05em;
+}
+
+
+/* =========================
+   CONTENT
+   ========================= */
+
+.presentation-page__content {
+  width:
+    100%;
+}
+
+
+/* =========================
+   WEBSITE CARDS
+   ========================= */
+
+.presentation-page__cards {
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap:
+    18px;
+
+  width:
+    min(
+      920px,
+      100%
+    );
+
+  margin:
+    0
+    auto;
+}
+
+
+.presentation-page__card {
+  position:
+    relative;
+
+  min-height:
+    165px;
+
+  padding:
+    25px
+    26px
+    24px;
+
+  overflow:
+    hidden;
+
+  border:
+    1px
+    solid
+    color-mix(
+      in srgb,
+      var(--color-accent) 15%,
+      transparent
+    );
+
+  border-radius:
+    var(--radius-card);
+
+  background:
+    color-mix(
+      in srgb,
+      var(--color-surface) 70%,
+      transparent
+    );
+
+  box-shadow:
+    0
+    8px
+    22px
+    rgb(50 45 30 / 4%);
+}
+
+
+.presentation-page__card-number {
+  position:
+    absolute;
+
+  top:
+    14px;
+
+  right:
+    17px;
+
+  color:
+    color-mix(
+      in srgb,
+      var(--color-accent) 42%,
+      transparent
+    );
+
+  font-family:
+    var(--font-ui);
+
+  font-size:
+    1.15rem;
+}
+
+
+.presentation-page__card h2 {
+  margin:
+    0
+    0
+    10px;
+
+  padding-right:
+    34px;
+
+  color:
+    var(--color-logo-green);
+
+  font-family:
+    var(--font-ui);
+
+  font-size:
+    clamp(
+      1.35rem,
+      2vw,
+      1.65rem
+    );
+
+  font-weight:
+    var(--font-weight-ui);
+
+  line-height:
+    1.2;
+}
+
+
+.presentation-page__card p {
+  margin:
+    0;
+
+  color:
+    var(--color-text);
+
+  font-family:
+    var(--font-main);
+
+  font-size:
+    1rem;
+
+  font-weight:
+    500;
+
+  line-height:
+    1.55;
+}
+
+
+/* =========================
+   ALMANAC SECTIONS
+   ========================= */
+
+.presentation-page__sections {
+  display:
+    flex;
+
+  flex-wrap:
+    wrap;
+
+  justify-content:
+    center;
+
+  gap:
+    12px;
+
+  width:
+    min(
+      900px,
+      100%
+    );
+
+  margin:
+    0
+    auto;
+}
+
+
+.presentation-page__sections span {
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  min-height:
+    48px;
+
+  padding:
+    10px
+    18px;
+
+  border:
+    1px
+    solid
+    color-mix(
+      in srgb,
+      var(--color-accent) 24%,
+      transparent
+    );
+
+  border-radius:
+    999px;
+
+  background:
+    transparent;
+
+  color:
+    var(--color-text);
+
+  font-family:
+    var(--font-main);
+
+  font-size:
+    1rem;
+
+  font-weight:
+    600;
+
+  line-height:
+    1.25;
+
+  text-align:
+    center;
+}
+
+
+.presentation-page__sections
+.presentation-page__section--game {
+  border-color:
+    color-mix(
+      in srgb,
+      var(--color-interactive) 70%,
+      transparent
+    );
+
+  background:
+    color-mix(
+      in srgb,
+      var(--color-interactive) 10%,
+      transparent
+    );
+
+  color:
+    var(--color-logo-green);
+}
+
+
+.presentation-page__transition {
+  width:
+    min(
+      760px,
+      100%
+    );
+
+  margin:
+    32px
+    auto
+    0;
+
+  padding:
+    26px
+    28px;
+
+  border-top:
+    1px
+    solid
+    color-mix(
+      in srgb,
+      var(--color-text) 10%,
+      transparent
+    );
+
+  text-align:
+    center;
+}
+
+
+.presentation-page__transition p {
+  margin:
+    0
+    0
+    9px;
+
+  color:
+    var(--color-accent);
+
+  font-family:
+    var(--font-ui);
+
+  font-size:
+    clamp(
+      1.35rem,
+      2vw,
+      1.75rem
+    );
+
+  line-height:
+    1.25;
+}
+
+
+.presentation-page__transition strong {
+  display:
+    block;
+
+  color:
+    var(--color-logo-green);
+
+  font-family:
+    var(--font-main);
+
+  font-size:
+    clamp(
+      1.15rem,
+      1.7vw,
+      1.4rem
+    );
+
+  font-weight:
+    600;
+
+  line-height:
+    1.5;
+}
+
+
+/* =========================
+   GAME
+   ========================= */
+
+.presentation-page__game-steps {
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(
+      5,
+      minmax(0, 1fr)
+    );
+
+  gap:
+    12px;
+
+  width:
+    min(
+      1080px,
+      100%
+    );
+
+  margin:
+    0
+    auto;
+
+  padding:
+    0;
+
+  list-style:
+    none;
+}
+
+
+.presentation-page__game-steps li {
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  gap:
+    13px;
+
+  min-height:
+    190px;
+
+  padding:
+    20px
+    16px;
+
+  border:
+    1px
+    solid
+    color-mix(
+      in srgb,
+      var(--color-accent) 16%,
+      transparent
+    );
+
+  border-radius:
+    var(--radius-card);
+
+  background:
+    color-mix(
+      in srgb,
+      var(--color-surface) 66%,
+      transparent
+    );
+
+  text-align:
+    center;
+}
+
+
+.presentation-page__game-number {
+  display:
+    grid;
+
+  place-items:
+    center;
+
+  width:
+    36px;
+
+  height:
+    36px;
+
+  flex:
+    0
+    0
+    auto;
+
+  border:
+    1px
+    solid
+    var(--color-accent);
+
+  border-radius:
+    50%;
+
+  color:
+    var(--color-accent);
+
+  font-family:
+    var(--font-ui);
+
+  font-size:
+    1.1rem;
+
+  line-height:
+    1;
+}
+
+
+.presentation-page__game-steps li div {
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    8px;
+}
+
+
+.presentation-page__game-steps strong {
+  color:
+    var(--color-logo-green);
+
+  font-family:
+    var(--font-ui);
+
+  font-size:
+    1.16rem;
+
+  font-weight:
+    var(--font-weight-ui);
+
+  line-height:
+    1.2;
+}
+
+
+.presentation-page__game-steps li div span {
+  color:
+    var(--color-text);
+
+  font-family:
+    var(--font-main);
+
+  font-size:
+    0.9rem;
+
+  font-weight:
+    500;
+
+  line-height:
+    1.45;
+}
+
+
+.presentation-page__final {
+  width:
+    min(
+      760px,
+      100%
+    );
+
+  margin:
+    28px
+    auto
+    0;
+
+  padding:
+    21px
+    26px;
+
+  border-top:
+    1px
+    solid
+    color-mix(
+      in srgb,
+      var(--color-text) 10%,
+      transparent
+    );
+
+  text-align:
+    center;
+}
+
+
+.presentation-page__final p {
+  margin:
+    0;
+
+  color:
+    var(--color-text);
+
+  font-family:
+    var(--font-main);
+
+  font-size:
+    1.05rem;
+
+  font-weight:
+    500;
+
+  line-height:
+    1.55;
+}
+
+
+.presentation-page__final strong {
+  display:
+    block;
+
+  margin-top:
+    10px;
+
+  color:
+    var(--color-logo-green);
+
+  font-family:
+    var(--font-ui);
+
+  font-size:
+    clamp(
+      1.2rem,
+      1.8vw,
+      1.45rem
+    );
+
+  font-weight:
+    var(--font-weight-ui);
+
+  line-height:
+    1.4;
+}
+
+
+/* =========================
+   ACTIONS
+   ========================= */
+
+.presentation-page__actions {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    14px;
+
+  margin-top:
+    30px;
+}
+
+
+/*
+ * Local presentation overrides only.
+ * Global Button.css stays untouched.
+ */
+
+@media (
+  hover: hover
+) and (
+  pointer: fine
+) {
+  .presentation-page
+  .button--primary:hover {
+    border-color:
+      var(--color-interactive);
+
+    background:
+      var(--color-interactive);
+
+    color:
+      var(--color-white);
+  }
+
+
+  .presentation-page
+  .button--secondary:hover {
+    border-color:
+      var(--color-interactive);
+
+    color:
+      var(--color-interactive);
+  }
+}
+
+
+.presentation-page
+.button--primary:active {
+  border-color:
+    var(--color-interactive);
+
+  background:
+    var(--color-interactive);
+
+  color:
+    var(--color-white);
+}
+
+
+.presentation-page
+.button--secondary:active {
+  border-color:
+    var(--color-interactive);
+
+  color:
+    var(--color-interactive);
+}
+
+
+.presentation-page
+.button:focus-visible {
+  outline:
+    2px
+    solid
+    var(--color-interactive);
+
+  outline-offset:
+    4px;
+}
+
+
+.presentation-page__ready {
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  min-height:
+    44px;
+
+  padding:
+    10px
+    22px;
+
+  border:
+    1px
+    solid
+    var(--color-accent);
+
+  border-radius:
+    var(--radius-button);
+
+  background:
+    var(--color-accent);
+
+  color:
+    var(--color-white);
+
+  font-family:
+    var(--font-main);
+
+  font-size:
+    1.05rem;
+
+  font-weight:
+    600;
+
+  line-height:
+    1.2;
+}
+
+
+/* =========================
+   PROGRESS
+   ========================= */
+
+.presentation-page__progress {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    9px;
+
+  margin-top:
+    28px;
+}
+
+
+.presentation-page__dot {
+  appearance:
+    none;
+
+  width:
+    9px;
+
+  height:
+    9px;
+
+  padding:
+    0;
+
+  border:
+    0;
+
+  border-radius:
+    50%;
+
+  background:
+    color-mix(
+      in srgb,
+      var(--color-accent) 28%,
+      transparent
+    );
+
+  cursor:
+    pointer;
+
+  transition:
+    width
+      var(--transition-default),
+    background
+      var(--transition-default),
+    transform
+      var(--transition-default);
+}
+
+
+.presentation-page__dot--active {
+  width:
+    25px;
+
+  border-radius:
+    999px;
+
+  background:
+    var(--color-accent);
+}
+
+
+@media (
+  hover: hover
+) and (
+  pointer: fine
+) {
+  .presentation-page__dot:hover {
+    background:
+      var(--color-interactive);
+
+    transform:
+      scale(1.08);
+  }
+}
+
+
+.presentation-page__dot:focus-visible {
+  outline:
+    2px
+    solid
+    var(--color-interactive);
+
+  outline-offset:
+    4px;
+}
+
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media (
+  max-width: 900px
+) {
+  .presentation-page {
+    justify-content:
+      flex-start;
+
+    min-height:
+      auto;
+
+    padding-top:
+      24px;
+  }
+
+
+  .presentation-page__welcome {
+    grid-template-columns:
+      150px
+      minmax(0, 1fr);
+
+    gap:
+      28px;
+  }
+
+
+  .presentation-page__mascot {
+    width:
+      150px;
+  }
+
+
+  .presentation-page__game-steps {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+
+  .presentation-page__game-steps li:last-child {
+    grid-column:
+      1 / -1;
+
+    width:
+      min(
+        50%,
+        330px
+      );
+
+    justify-self:
+      center;
+  }
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (
+  max-width: 650px
+) {
+  .presentation-page {
+    width:
+      calc(
+        100% - 24px
+      );
+
+    padding:
+      20px
+      0
+      24px;
+  }
+
+
+  .presentation-page__welcome {
+    grid-template-columns:
+      1fr;
+
+    gap:
+      14px;
+  }
+
+
+  .presentation-page__welcome-visual {
+    order:
+      1;
+  }
+
+
+  .presentation-page__welcome-content {
+    order:
+      2;
+  }
+
+
+  .presentation-page__mascot {
+    width:
+      120px;
+  }
+
+
+  .presentation-page__logo {
+    width:
+      min(
+        250px,
+        78%
+      );
+
+    margin-bottom:
+      20px;
+  }
+
+
+  .presentation-page__title {
+    font-size:
+      clamp(
+        2rem,
+        10vw,
+        2.8rem
+      );
+  }
+
+
+  .presentation-page__cards {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .presentation-page__card {
+    min-height:
+      0;
+  }
+
+
+  .presentation-page__game-steps {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .presentation-page__game-steps li {
+    flex-direction:
+      row;
+
+    align-items:
+      flex-start;
+
+    min-height:
+      0;
+
+    text-align:
+      left;
+  }
+
+
+  .presentation-page__game-steps li:last-child {
+    grid-column:
+      auto;
+
+    width:
+      100%;
+  }
+
+
+  .presentation-page__game-steps li div {
+    align-items:
+      flex-start;
+  }
+
+
+  .presentation-page__actions {
+    flex-direction:
+      column-reverse;
+  }
+
+
+  .presentation-page__actions
+  .button,
+  .presentation-page__ready {
+    width:
+      min(
+        100%,
+        310px
+      );
+  }
+}
+
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+  .presentation-page__scene {
+    animation:
+      none;
+  }
+
+
+  .presentation-page__dot {
+    transition:
+      none;
+  }
+}

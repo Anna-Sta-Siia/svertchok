@@ -349,77 +349,12 @@
 }
 
 
-/* Chrome / Edge / Safari */
+/* Unified branded scrollbar */
 
-.author-card__issue-links--scroll::-webkit-scrollbar,
-.author-card__accordion::-webkit-scrollbar {
-  width:
-    8px;
-}
-
-
-.author-card__issue-links--scroll::-webkit-scrollbar-track,
-.author-card__accordion::-webkit-scrollbar-track {
-  background:
-    transparent;
-}
-
-
-/* Default — bottle green */
-
-.author-card__issue-links--scroll::-webkit-scrollbar-thumb,
-.author-card__accordion::-webkit-scrollbar-thumb {
-  min-height:
+.author-card__issue-links--scroll,
+.author-card__accordion {
+  --brand-scrollbar-thumb-min-height:
     28px;
-
-  border:
-    2px
-    solid
-    transparent;
-
-  border-radius:
-    999px;
-
-  background:
-    var(--color-logo-green);
-
-  background-clip:
-    padding-box;
-}
-
-
-/* Hover — light interactive green */
-
-.author-card__issue-links--scroll::-webkit-scrollbar-thumb:hover,
-.author-card__accordion::-webkit-scrollbar-thumb:hover {
-  background:
-    var(--color-interactive);
-
-  background-clip:
-    padding-box;
-}
-
-
-/*
- * Intentionally no ::-webkit-scrollbar-button override.
- * Chrome / Edge keep their native up/down arrows.
- */
-
-
-/* Firefox */
-
-@supports not selector(
-  ::-webkit-scrollbar
-) {
-  .author-card__issue-links--scroll,
-  .author-card__accordion {
-    scrollbar-width:
-      thin;
-
-    scrollbar-color:
-      var(--color-logo-green)
-      transparent;
-  }
 }
 
 

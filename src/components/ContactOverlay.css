@@ -318,88 +318,11 @@
 
 /* =========================
    BODY SCROLLBAR
-   CHROME / EDGE / SAFARI
    ========================= */
 
-.contact-overlay__body::-webkit-scrollbar {
-  width:
-    8px;
-}
-
-
-.contact-overlay__body::-webkit-scrollbar-button,
-.contact-overlay__body::-webkit-scrollbar-button:single-button,
-.contact-overlay__body::-webkit-scrollbar-button:vertical:decrement,
-.contact-overlay__body::-webkit-scrollbar-button:vertical:increment,
-.contact-overlay__body::-webkit-scrollbar-button:start:decrement,
-.contact-overlay__body::-webkit-scrollbar-button:end:increment {
-  display:
-    none;
-
-  width:
-    0;
-
-  height:
-    0;
-
-  min-width:
-    0;
-
-  min-height:
-    0;
-
-  background:
-    transparent;
-}
-
-
-.contact-overlay__body::-webkit-scrollbar-track {
-  background:
-    transparent;
-}
-
-
-.contact-overlay__body::-webkit-scrollbar-thumb {
-  min-height:
+.contact-overlay__body {
+  --brand-scrollbar-thumb-min-height:
     40px;
-
-  border:
-    2px
-    solid
-    transparent;
-
-  border-radius:
-    999px;
-
-  background:
-    color-mix(
-      in srgb,
-      var(--color-accent) 58%,
-      transparent
-    );
-
-  background-clip:
-    padding-box;
-}
-
-
-/* Firefox only */
-
-@supports not selector(
-  ::-webkit-scrollbar
-) {
-  .contact-overlay__body {
-    scrollbar-width:
-      thin;
-
-    scrollbar-color:
-      color-mix(
-        in srgb,
-        var(--color-accent) 58%,
-        transparent
-      )
-      transparent;
-  }
 }
 
 

@@ -1,0 +1,149 @@
+/* ==================================================
+   BRAND SCROLLBAR
+
+   Rest:
+   orange thumb + orange arrows
+
+   Interaction:
+   light-green thumb + light-green arrows
+
+   The class "is-scrollbar-active" is managed by
+   useBrandScrollbar.ts when the pointer is over the
+   scrollbar area or while the scrollbar is pressed.
+   ================================================== */
+
+.brand-scrollbar {
+  --brand-scrollbar-color:
+    var(--color-scrollbar);
+
+  --brand-scrollbar-width:
+    8px;
+
+  --brand-scrollbar-button-size:
+    12px;
+
+  --brand-scrollbar-thumb-min-height:
+    30px;
+
+  --brand-scrollbar-track-margin:
+    0px;
+
+  scrollbar-width:
+    thin;
+
+  scrollbar-color:
+    var(--brand-scrollbar-color)
+    transparent;
+}
+
+
+.brand-scrollbar.is-scrollbar-active {
+  --brand-scrollbar-color:
+    var(--color-interactive);
+}
+
+
+/* =========================
+   CHROME / EDGE / SAFARI
+   ========================= */
+
+.brand-scrollbar::-webkit-scrollbar {
+  width:
+    var(--brand-scrollbar-width);
+}
+
+
+.brand-scrollbar::-webkit-scrollbar-track {
+  margin:
+    var(--brand-scrollbar-track-margin)
+    0;
+
+  background:
+    transparent;
+}
+
+
+.brand-scrollbar::-webkit-scrollbar-thumb {
+  min-height:
+    var(
+      --brand-scrollbar-thumb-min-height
+    );
+
+  border:
+    2px
+    solid
+    transparent;
+
+  border-radius:
+    999px;
+
+  background:
+    var(--brand-scrollbar-color);
+
+  background-clip:
+    padding-box;
+}
+
+
+/* =========================
+   ARROW BUTTONS
+   ========================= */
+
+.brand-scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement,
+.brand-scrollbar::-webkit-scrollbar-button:single-button:vertical:increment {
+  display:
+    block;
+
+  width:
+    var(--brand-scrollbar-width);
+
+  height:
+    var(--brand-scrollbar-button-size);
+
+  background-color:
+    var(--brand-scrollbar-color);
+
+  background-repeat:
+    no-repeat;
+
+  background-position:
+    center;
+
+  -webkit-mask-repeat:
+    no-repeat;
+
+  mask-repeat:
+    no-repeat;
+
+  -webkit-mask-position:
+    center;
+
+  mask-position:
+    center;
+
+  -webkit-mask-size:
+    8px
+    8px;
+
+  mask-size:
+    8px
+    8px;
+}
+
+
+.brand-scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement {
+  -webkit-mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 7L5 3l3 4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 7L5 3l3 4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+
+.brand-scrollbar::-webkit-scrollbar-button:single-button:vertical:increment {
+  -webkit-mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3l3 4 3-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3l3 4 3-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}

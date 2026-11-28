@@ -4,6 +4,8 @@ import {
   useState,
 } from 'react'
 
+import useBrandScrollbar from '../../hooks/useBrandScrollbar'
+
 import './CustomSelect.css'
 
 
@@ -60,6 +62,18 @@ export default function CustomSelect({
     useRef<HTMLDivElement>(
       null,
     )
+
+
+  const menuRef =
+    useRef<HTMLDivElement>(
+      null,
+    )
+
+
+  useBrandScrollbar(
+    menuRef,
+    isOpen,
+  )
 
 
   const selectedOption =
@@ -362,8 +376,9 @@ export default function CustomSelect({
 
         {isOpen && (
           <div
+            ref={menuRef}
             id={`${id}-listbox`}
-            className="custom-select__menu"
+            className="custom-select__menu brand-scrollbar"
             role="listbox"
             aria-label={
               label

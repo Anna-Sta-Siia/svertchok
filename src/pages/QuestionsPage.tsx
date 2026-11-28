@@ -1,5 +1,6 @@
 import {
   useMemo,
+  useRef,
   useState,
 } from 'react'
 
@@ -13,6 +14,7 @@ import Showcase from '../components/Showcase'
 
 import QuestionCard from '../components/QuestionCard'
 import Button from '../components/ui/Button'
+import useBrandScrollbar from '../hooks/useBrandScrollbar'
 
 import {
   questions,
@@ -52,6 +54,17 @@ const categoryOptions = [
 
 
 export default function QuestionsPage() {
+  const compactListRef =
+    useRef<HTMLDivElement>(
+      null,
+    )
+
+
+  useBrandScrollbar(
+    compactListRef,
+  )
+
+
   const [
     selectedCategory,
     setSelectedCategory,
@@ -275,7 +288,10 @@ export default function QuestionsPage() {
           }
 
           secondary={
-            <div className="questions-page__compact-list">
+            <div
+              ref={compactListRef}
+              className="questions-page__compact-list brand-scrollbar"
+            >
               {
                 compactQuestions.map(
                   (
@@ -333,7 +349,7 @@ export default function QuestionsPage() {
         </h2>
 
         <p>
-          Спросите Сверчка сами.
+          Спросите Сверчка сами
         </p>
 
         <Button

@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -6,6 +7,7 @@ import {
 } from 'react'
 
 import Button from './ui/Button'
+import useBrandScrollbar from '../hooks/useBrandScrollbar'
 
 import './ContactOverlay.css'
 
@@ -56,6 +58,18 @@ export default function ContactOverlay({
     )
 
 
+  const bodyRef =
+    useRef<HTMLDivElement>(
+      null,
+    )
+
+
+  useBrandScrollbar(
+    bodyRef,
+    isOpen,
+  )
+
+
   const confirmRef =
     useRef<HTMLDivElement>(
       null,
@@ -86,8 +100,13 @@ export default function ContactOverlay({
     )
 
 
+  const isCloseConfirmationOpen =
+    isDirty &&
+    isCloseConfirmOpen
+
+
   const isAnyConfirmOpen =
-    isCloseConfirmOpen ||
+    isCloseConfirmationOpen ||
     isNavigationConfirmOpen
 
 
@@ -95,93 +114,127 @@ export default function ContactOverlay({
     isNavigationConfirmOpen
 
 
-  function rememberFocusBeforeConfirm() {
-    focusBeforeConfirmRef.current =
-      document.activeElement instanceof
-      HTMLElement
-        ? document.activeElement
-        : null
-  }
-
-
-  function requestClose() {
-    if (
-      isNavigationConfirmOpen
-    ) {
-      return
-    }
-
-
-    if (!isDirty) {
-      onClose()
-      return
-    }
-
-
-    rememberFocusBeforeConfirm()
-
-
-    setIsCloseConfirmOpen(
-      true,
-    )
-  }
-
-
-  function restoreFormFocus() {
-    window.requestAnimationFrame(
+  const rememberFocusBeforeConfirm =
+    useCallback(
       () => {
-        const previous =
-          focusBeforeConfirmRef.current
+        focusBeforeConfirmRef.current =
+          document.activeElement instanceof
+          HTMLElement
+            ? document.activeElement
+            : null
+      },
+      [],
+    )
 
 
+  const requestClose =
+    useCallback(
+      () => {
         if (
-          previous &&
-          previous.isConnected
+          isNavigationConfirmOpen
         ) {
-          previous.focus()
           return
         }
 
 
-        closeButtonRef.current?.focus()
+        if (!isDirty) {
+          onClose()
+          return
+        }
+
+
+        rememberFocusBeforeConfirm()
+
+
+        setIsCloseConfirmOpen(
+          true,
+        )
       },
-    )
-  }
-
-
-  function cancelConfirmation() {
-    if (
-      isNavigationConfirmation
-    ) {
-      onContinueNavigation?.()
-      return
-    }
-
-
-    setIsCloseConfirmOpen(
-      false,
+      [
+        isNavigationConfirmOpen,
+        isDirty,
+        onClose,
+        rememberFocusBeforeConfirm,
+      ],
     )
 
 
-    restoreFormFocus()
-  }
+  const restoreFormFocus =
+    useCallback(
+      () => {
+        window.requestAnimationFrame(
+          () => {
+            const previous =
+              focusBeforeConfirmRef.current
 
 
-  function confirmLeave() {
-    if (
-      isNavigationConfirmation
-    ) {
-      onConfirmNavigation?.()
-      return
-    }
+            if (
+              previous &&
+              previous.isConnected
+            ) {
+              previous.focus()
+              return
+            }
 
 
-    setIsCloseConfirmOpen(
-      false,
+            closeButtonRef.current?.focus()
+          },
+        )
+      },
+      [],
     )
 
-    onClose()
-  }
+
+  const cancelConfirmation =
+    useCallback(
+      () => {
+        if (
+          isNavigationConfirmation
+        ) {
+          onContinueNavigation?.()
+          return
+        }
+
+
+        setIsCloseConfirmOpen(
+          false,
+        )
+
+
+        restoreFormFocus()
+      },
+      [
+        isNavigationConfirmation,
+        onContinueNavigation,
+        restoreFormFocus,
+      ],
+    )
+
+
+  const confirmLeave =
+    useCallback(
+      () => {
+        if (
+          isNavigationConfirmation
+        ) {
+          onConfirmNavigation?.()
+          return
+        }
+
+
+        setIsCloseConfirmOpen(
+          false,
+        )
+
+
+        onClose()
+      },
+      [
+        isNavigationConfirmation,
+        onConfirmNavigation,
+        onClose,
+      ],
+    )
 
 
   useEffect(
@@ -197,9 +250,14 @@ export default function ContactOverlay({
     },
     [
       isNavigationConfirmOpen,
+      rememberFocusBeforeConfirm,
     ],
   )
 
+
+  /* =========================
+     BODY SCROLL LOCK
+     ========================= */
 
   useEffect(
     () => {
@@ -223,17 +281,6 @@ export default function ContactOverlay({
         'hidden'
 
 
-      if (
-        !isAnyConfirmOpen
-      ) {
-        window.requestAnimationFrame(
-          () => {
-            closeButtonRef.current?.focus()
-          },
-        )
-      }
-
-
       return () => {
         document.body.style.overflow =
           previousBodyOverflow
@@ -248,6 +295,45 @@ export default function ContactOverlay({
   )
 
 
+  /* =========================
+     INITIAL DIALOG FOCUS
+     ========================= */
+
+  useEffect(
+    () => {
+      if (
+        !isOpen ||
+        isNavigationConfirmOpen
+      ) {
+        return
+      }
+
+
+      const frameId =
+        window.requestAnimationFrame(
+          () => {
+            closeButtonRef.current?.focus()
+          },
+        )
+
+
+      return () => {
+        window.cancelAnimationFrame(
+          frameId,
+        )
+      }
+    },
+    [
+      isOpen,
+      isNavigationConfirmOpen,
+    ],
+  )
+
+
+  /* =========================
+     CONFIRMATION FOCUS
+     ========================= */
+
   useEffect(
     () => {
       if (
@@ -257,17 +343,29 @@ export default function ContactOverlay({
       }
 
 
-      window.requestAnimationFrame(
-        () => {
-          continueButtonRef.current?.focus()
-        },
-      )
+      const frameId =
+        window.requestAnimationFrame(
+          () => {
+            continueButtonRef.current?.focus()
+          },
+        )
+
+
+      return () => {
+        window.cancelAnimationFrame(
+          frameId,
+        )
+      }
     },
     [
       isAnyConfirmOpen,
     ],
   )
 
+
+  /* =========================
+     KEYBOARD / FOCUS TRAP
+     ========================= */
 
   useEffect(
     () => {
@@ -384,15 +482,16 @@ export default function ContactOverlay({
     },
     [
       isOpen,
-      isDirty,
       isAnyConfirmOpen,
-      isNavigationConfirmation,
-      onClose,
-      onContinueNavigation,
-      onConfirmNavigation,
+      cancelConfirmation,
+      requestClose,
     ],
   )
 
+
+  /* =========================
+     LEAVING THE PAGE
+     ========================= */
 
   useEffect(
     () => {
@@ -435,14 +534,33 @@ export default function ContactOverlay({
   )
 
 
+  /* =========================
+     RESET CLOSE CONFIRMATION
+     ========================= */
+
   useEffect(
     () => {
       if (
-        !isDirty &&
-        isCloseConfirmOpen
+        isDirty ||
+        !isCloseConfirmOpen
       ) {
-        setIsCloseConfirmOpen(
-          false,
+        return
+      }
+
+
+      const frameId =
+        window.requestAnimationFrame(
+          () => {
+            setIsCloseConfirmOpen(
+              false,
+            )
+          },
+        )
+
+
+      return () => {
+        window.cancelAnimationFrame(
+          frameId,
         )
       }
     },
@@ -451,7 +569,6 @@ export default function ContactOverlay({
       isCloseConfirmOpen,
     ],
   )
-
 
   if (!isOpen) {
     return null
@@ -532,7 +649,10 @@ export default function ContactOverlay({
           </header>
 
 
-          <div className="contact-overlay__body">
+          <div
+            ref={bodyRef}
+            className="contact-overlay__body brand-scrollbar"
+          >
             {children}
           </div>
         </div>

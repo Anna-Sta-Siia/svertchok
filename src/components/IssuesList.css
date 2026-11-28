@@ -188,106 +188,13 @@
    RECENT SCROLLBAR
    ========================= */
 
-/* Chrome / Edge / Safari */
-
 .issues-list--recent
-.issues-list__items::-webkit-scrollbar {
-  width:
+.issues-list__items {
+  --brand-scrollbar-track-margin:
     8px;
-}
 
-
-/*
- * Intentionally no ::-webkit-scrollbar-button override.
- * Chrome / Edge keep their native up/down arrows.
- */
-
-
-.issues-list--recent
-.issues-list__items::-webkit-scrollbar-button,
-.issues-list--recent
-.issues-list__items::-webkit-scrollbar-button:single-button,
-.issues-list--recent
-.issues-list__items::-webkit-scrollbar-button:vertical:decrement,
-.issues-list--recent
-.issues-list__items::-webkit-scrollbar-button:vertical:increment {
-  display:
-    none;
-
-  width:
-    0;
-
-  height:
-    0;
-
-  background:
-    transparent;
-}
-
-
-.issues-list--recent
-.issues-list__items::-webkit-scrollbar-track {
-  margin:
-    8px
-    0;
-
-  border-radius:
-    999px;
-
-  background:
-    transparent;
-}
-
-
-/* Default — bottle green */
-
-.issues-list--recent
-.issues-list__items::-webkit-scrollbar-thumb {
-  min-height:
+  --brand-scrollbar-thumb-min-height:
     30px;
-
-  border:
-    2px
-    solid
-    transparent;
-
-  border-radius:
-    999px;
-
-  background:
-    var(--color-logo-green);
-
-  background-clip:
-    padding-box;
-}
-
-
-/* Hover — light interactive green */
-
-.issues-list--recent
-.issues-list__items::-webkit-scrollbar-thumb:hover {
-  background:
-    var(--color-interactive);
-
-  background-clip:
-    padding-box;
-}
-
-
-/* Firefox */
-
-@supports not selector(
-  ::-webkit-scrollbar
-) {
-  .issues-list--recent
-  .issues-list__items {
-    scrollbar-width:
-      thin;
-
-    scrollbar-color:
-      var(--color-logo-green)
-      transparent;
-  }
 }
 
 

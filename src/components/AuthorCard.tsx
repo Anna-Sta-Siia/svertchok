@@ -1,4 +1,5 @@
 import {
+  useRef,
   useState,
 } from 'react'
 
@@ -20,6 +21,7 @@ import {
 } from '../assets/data/selectors'
 
 import Button from '../components/ui/Button'
+import useBrandScrollbar from '../hooks/useBrandScrollbar'
 
 import './AuthorCard.css'
 
@@ -87,6 +89,28 @@ export default function AuthorCard({
   authorIssues = [],
   publications = [],
 }: AuthorCardProps) {
+  const issueLinksScrollRef =
+    useRef<HTMLDivElement>(
+      null,
+    )
+
+
+  const accordionRef =
+    useRef<HTMLDivElement>(
+      null,
+    )
+
+
+  useBrandScrollbar(
+    issueLinksScrollRef,
+  )
+
+
+  useBrandScrollbar(
+    accordionRef,
+  )
+
+
   const authorUrl =
     `/authors/${author.id}`
 
@@ -452,7 +476,10 @@ export default function AuthorCard({
           {authorIssues.length >
           0 ? (
             <>
-              <div className="author-card__accordion">
+              <div
+                ref={accordionRef}
+                className="author-card__accordion brand-scrollbar"
+              >
                 {visibleIssues.map(
                   (
                     issue,
@@ -741,7 +768,10 @@ export default function AuthorCard({
           </p>
 
 
-          <div className="author-card__issue-links author-card__issue-links--scroll">
+          <div
+            ref={issueLinksScrollRef}
+            className="author-card__issue-links author-card__issue-links--scroll brand-scrollbar"
+          >
             {authorIssues.map(
               (
                 issue,
@@ -772,7 +802,7 @@ export default function AuthorCard({
         to={authorUrl}
         className="author-card__details-link"
       >
-        Читать далее →
+        Страница автора →
       </Button>
     </article>
   )

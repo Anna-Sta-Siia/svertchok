@@ -298,106 +298,14 @@ max-height: 150px;
    SCROLLBAR
    ========================= */
 
-/*
- * Chrome / Edge / Safari
- */
+.custom-select__menu {
+  --brand-scrollbar-track-margin:
+    10px;
 
-.custom-select__menu::-webkit-scrollbar {
-  width: 8px;
+  --brand-scrollbar-thumb-min-height:
+    30px;
 }
 
-
-/*
- * Remove native scrollbar arrows.
- */
-
-.custom-select__menu::-webkit-scrollbar-button,
-.custom-select__menu::-webkit-scrollbar-button:single-button,
-.custom-select__menu::-webkit-scrollbar-button:vertical:decrement,
-.custom-select__menu::-webkit-scrollbar-button:vertical:increment {
-  display: none;
-
-  width: 0;
-  height: 0;
-
-  background: transparent;
-}
-
-
-/*
- * Track.
- * Vertical margin prevents the scrollbar
- * from touching the rounded corners.
- */
-
-.custom-select__menu::-webkit-scrollbar-track {
-  margin:
-    10px
-    0;
-
-  border-radius: 999px;
-
-  background: transparent;
-}
-
-
-/*
- * Thumb.
- */
-
-.custom-select__menu::-webkit-scrollbar-thumb {
-  min-height: 30px;
-
-  border:
-    2px solid
-    transparent;
-
-  border-radius: 999px;
-
-  background:
-    color-mix(
-      in srgb,
-      var(--color-accent) 52%,
-      transparent
-    );
-
-  background-clip:
-    padding-box;
-}
-
-
-.custom-select__menu::-webkit-scrollbar-thumb:hover {
-  background:
-    color-mix(
-      in srgb,
-      var(--color-accent) 72%,
-      transparent
-    );
-
-  background-clip:
-    padding-box;
-}
-
-
-/*
- * Firefox
- */
-
-@supports not selector(
-  ::-webkit-scrollbar
-) {
-  .custom-select__menu {
-    scrollbar-width: thin;
-
-    scrollbar-color:
-      color-mix(
-        in srgb,
-        var(--color-accent) 52%,
-        transparent
-      )
-      transparent;
-  }
-}
 
 /* =========================
    OPTION

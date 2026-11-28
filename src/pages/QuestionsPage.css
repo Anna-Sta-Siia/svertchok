@@ -250,7 +250,7 @@
   max-height:
     680px;
 
-  padding:
+    padding:
   4px
   5px
   4px
@@ -261,61 +261,14 @@
 
   overscroll-behavior:
     contain;
-
-  scrollbar-width:
-    thin;
-
-  scrollbar-color:
-    var(--color-logo-green)
-    transparent;
 }
 
 
-.questions-page__compact-list::-webkit-scrollbar {
-  width:
-    8px;
-}
 
-
-.questions-page__compact-list::-webkit-scrollbar-track {
-  background:
-    transparent;
-}
-
-
-.questions-page__compact-list::-webkit-scrollbar-thumb {
-  min-height:
+.questions-page__compact-list {
+  --brand-scrollbar-thumb-min-height:
     32px;
-
-  border:
-    2px
-    solid
-    transparent;
-
-  border-radius:
-    999px;
-
-  background:
-    var(--color-logo-green);
-
-  background-clip:
-    padding-box;
 }
-
-
-.questions-page__compact-list::-webkit-scrollbar-thumb:hover {
-  background:
-    var(--color-interactive);
-
-  background-clip:
-    padding-box;
-}
-
-
-/*
- * Intentionally no ::-webkit-scrollbar-button override here.
- * Chrome / Edge keep their native up/down arrows.
- */
 
 
 /* =========================

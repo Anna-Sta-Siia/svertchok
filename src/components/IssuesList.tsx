@@ -1,5 +1,6 @@
 import {
   useId,
+  useRef,
 } from 'react'
 
 import type {
@@ -8,6 +9,7 @@ import type {
 
 import IssueCard from './IssueCard'
 import Button from '../components/ui/Button'
+import useBrandScrollbar from '../hooks/useBrandScrollbar'
 
 import './IssuesList.css'
 
@@ -33,6 +35,19 @@ export default function IssuesList({
 }: IssuesListProps) {
   const titleId =
     useId()
+
+
+  const itemsRef =
+    useRef<HTMLDivElement>(
+      null,
+    )
+
+
+  useBrandScrollbar(
+    itemsRef,
+    variant ===
+      'recent',
+  )
 
 
   if (
@@ -78,7 +93,14 @@ export default function IssuesList({
           ISSUES
           ===================== */}
 
-      <div className="issues-list__items">
+      <div
+        ref={itemsRef}
+        className={`issues-list__items ${
+          variant === 'recent'
+            ? 'brand-scrollbar'
+            : ''
+        }`}
+      >
         {issues.map(
           (issue) => (
             <IssueCard

@@ -13,12 +13,33 @@ import AuthorsPage from './pages/AuthorsPage'
 import AuthorPage from './pages/AuthorPage'
 import InterviewsPage from './pages/InterviewsPage'
 import QuestionsPage from './pages/QuestionsPage'
+import PresentationPage from './pages/PresentationPage'
 
 
 export default function App() {
   return (
     <Routes>
+
+      {/* =====================
+          PRESENTATION
+
+          Intentionally outside
+          MainLayout:
+          no header / navbar / footer.
+          ===================== */}
+
+      <Route
+        path="/presentation"
+        element={<PresentationPage />}
+      />
+
+
+      {/* =====================
+          MAIN WEBSITE
+          ===================== */}
+
       <Route element={<MainLayout />}>
+
         <Route
           path="/"
           element={<HomePage />}
@@ -58,7 +79,9 @@ export default function App() {
           path="/questions"
           element={<QuestionsPage />}
         />
+
       </Route>
+
     </Routes>
   )
 }
