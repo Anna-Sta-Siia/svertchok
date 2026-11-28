@@ -12,6 +12,7 @@ import IssuesList from '../components/IssuesList'
 
 import IssueContents from '../components/IssueContents'
 import IssueContentsOverlay from '../components/IssueContentsOverlay'
+import FreeIssueDownloadModal from '../components/FreeIssueDownloadModal'
 
 import Button from '../components/ui/Button'
 
@@ -27,6 +28,9 @@ import {
 import './IssuePage.css'
 
 
+// Keep in sync with the free PDF allowlist in download-issue.php.
+const availableFreeIssues = new Set(['09-2021'])
+
 export default function IssuePage() {
   const {
     slug,
@@ -37,6 +41,8 @@ export default function IssuePage() {
     isContentsOpen,
     setIsContentsOpen,
   ] = useState(false)
+
+  const [downloadIssueId, setDownloadIssueId] = useState<string | null>(null)
 
 
   /* =========================
@@ -116,11 +122,8 @@ export default function IssuePage() {
      ACCESS
      ========================= */
 
-  const accessLabel =
-    issue.accessType ===
-    'paid'
-      ? 'Приобрести номер →'
-      : 'Скачать номер →'
+  const canDownload =
+    issue.accessType === 'free' && availableFreeIssues.has(issue.id)
 
 
   return (
@@ -150,7 +153,7 @@ export default function IssuePage() {
               />
 
               <div className="issue-page__actions">
-                {issue.accessUrl && (
+                {issue.accessType === 'paid' && issue.accessUrl && (
                   <Button
                     variant="primary"
                     href={
@@ -158,9 +161,18 @@ export default function IssuePage() {
                     }
                     external
                   >
-                    {
-                      accessLabel
-                    }
+                    Приобрести номер →
+                  </Button>
+                )}
+
+                {issue.accessType === 'free' && (
+                  <Button
+                    variant="primary"
+                    type="button"
+                    disabled={!canDownload}
+                    onClick={() => setDownloadIssueId(issue.id)}
+                  >
+                    {canDownload ? 'Получить номер →' : 'Получить номер (скоро)'}
                   </Button>
                 )}
 
@@ -231,6 +243,14 @@ export default function IssuePage() {
           }
         />
       </IssueContentsOverlay>
+
+      {canDownload && downloadIssueId === issue.id && (
+        <FreeIssueDownloadModal
+          key={issue.id}
+          issue={issue}
+          onClose={() => setDownloadIssueId(null)}
+        />
+      )}
     </>
   )
 }

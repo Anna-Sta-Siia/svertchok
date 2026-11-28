@@ -32,6 +32,7 @@ import { october2025ContentItems } from './10-2025'
 import { december2025ContentItems } from './12-2025'
 
 import { contentItems052026 } from './05-2026'
+import { contentItems112026 } from './11-2026'
 
 export type {
   ContentItem,
@@ -78,4 +79,5 @@ export const contentItems = [
   ...december2025ContentItems,
 
   ...contentItems052026,
+  ...contentItems112026,
 ]

@@ -72,6 +72,7 @@ import december2025Cover from './covers/Сверчок_cover_122025.png'
    2026
    ========================= */
 import may2026Cover from './covers/Сверчок_cover_052026.png'
+import november2026Cover from './covers/Сверчок_cover_112026.png'
 
 /* =========================
    TYPES
@@ -931,8 +932,32 @@ export const issues: Issue[] = [
 
   status: 'published',
 
-  isCurrent: true,
+  isCurrent: false,
 },
+  {
+    id: '11-2026',
+    slug: '11-2026',
+
+    month: 11,
+    monthLabel: 'Ноябрь',
+    year: 2026,
+
+    title: 'Сверчок',
+    editionLabel: 'Подросток',
+    theme: 'Творчество',
+
+    coverImage: november2026Cover,
+
+    shortDescription:
+      'Подростковый номер о творческой свободе, музыке, иронии, поиске себя и смелости выходить за рамки привычного',
+
+    accessType: 'paid',
+    accessUrl: helloAssoShopUrl,
+
+    status: 'published',
+    isCurrent: true,
+  },
+
 ]
 
 /* =========================

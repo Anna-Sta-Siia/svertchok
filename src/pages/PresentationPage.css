@@ -440,39 +440,11 @@
 }
 
 
-.presentation-page__card-number {
-  position:
-    absolute;
-
-  top:
-    14px;
-
-  right:
-    17px;
-
-  color:
-    color-mix(
-      in srgb,
-      var(--color-accent) 42%,
-      transparent
-    );
-
-  font-family:
-    var(--font-ui);
-
-  font-size:
-    1.15rem;
-}
-
-
 .presentation-page__card h2 {
   margin:
     0
     0
     10px;
-
-  padding-right:
-    34px;
 
   color:
     var(--color-logo-green);
@@ -513,433 +485,6 @@
 
   line-height:
     1.55;
-}
-
-
-/* =========================
-   ALMANAC SECTIONS
-   ========================= */
-
-.presentation-page__sections {
-  display:
-    flex;
-
-  flex-wrap:
-    wrap;
-
-  justify-content:
-    center;
-
-  gap:
-    12px;
-
-  width:
-    min(
-      900px,
-      100%
-    );
-
-  margin:
-    0
-    auto;
-}
-
-
-.presentation-page__sections span {
-  display:
-    inline-flex;
-
-  align-items:
-    center;
-
-  justify-content:
-    center;
-
-  min-height:
-    48px;
-
-  padding:
-    10px
-    18px;
-
-  border:
-    1px
-    solid
-    color-mix(
-      in srgb,
-      var(--color-accent) 24%,
-      transparent
-    );
-
-  border-radius:
-    999px;
-
-  background:
-    transparent;
-
-  color:
-    var(--color-text);
-
-  font-family:
-    var(--font-main);
-
-  font-size:
-    1rem;
-
-  font-weight:
-    600;
-
-  line-height:
-    1.25;
-
-  text-align:
-    center;
-}
-
-
-.presentation-page__sections
-.presentation-page__section--game {
-  border-color:
-    color-mix(
-      in srgb,
-      var(--color-interactive) 70%,
-      transparent
-    );
-
-  background:
-    color-mix(
-      in srgb,
-      var(--color-interactive) 10%,
-      transparent
-    );
-
-  color:
-    var(--color-logo-green);
-}
-
-
-.presentation-page__transition {
-  width:
-    min(
-      760px,
-      100%
-    );
-
-  margin:
-    32px
-    auto
-    0;
-
-  padding:
-    26px
-    28px;
-
-  border-top:
-    1px
-    solid
-    color-mix(
-      in srgb,
-      var(--color-text) 10%,
-      transparent
-    );
-
-  text-align:
-    center;
-}
-
-
-.presentation-page__transition p {
-  margin:
-    0
-    0
-    9px;
-
-  color:
-    var(--color-accent);
-
-  font-family:
-    var(--font-ui);
-
-  font-size:
-    clamp(
-      1.35rem,
-      2vw,
-      1.75rem
-    );
-
-  line-height:
-    1.25;
-}
-
-
-.presentation-page__transition strong {
-  display:
-    block;
-
-  color:
-    var(--color-logo-green);
-
-  font-family:
-    var(--font-main);
-
-  font-size:
-    clamp(
-      1.15rem,
-      1.7vw,
-      1.4rem
-    );
-
-  font-weight:
-    600;
-
-  line-height:
-    1.5;
-}
-
-
-/* =========================
-   GAME
-   ========================= */
-
-.presentation-page__game-steps {
-  display:
-    grid;
-
-  grid-template-columns:
-    repeat(
-      5,
-      minmax(0, 1fr)
-    );
-
-  gap:
-    12px;
-
-  width:
-    min(
-      1080px,
-      100%
-    );
-
-  margin:
-    0
-    auto;
-
-  padding:
-    0;
-
-  list-style:
-    none;
-}
-
-
-.presentation-page__game-steps li {
-  display:
-    flex;
-
-  flex-direction:
-    column;
-
-  align-items:
-    center;
-
-  gap:
-    13px;
-
-  min-height:
-    190px;
-
-  padding:
-    20px
-    16px;
-
-  border:
-    1px
-    solid
-    color-mix(
-      in srgb,
-      var(--color-accent) 16%,
-      transparent
-    );
-
-  border-radius:
-    var(--radius-card);
-
-  background:
-    color-mix(
-      in srgb,
-      var(--color-surface) 66%,
-      transparent
-    );
-
-  text-align:
-    center;
-}
-
-
-.presentation-page__game-number {
-  display:
-    grid;
-
-  place-items:
-    center;
-
-  width:
-    36px;
-
-  height:
-    36px;
-
-  flex:
-    0
-    0
-    auto;
-
-  border:
-    1px
-    solid
-    var(--color-accent);
-
-  border-radius:
-    50%;
-
-  color:
-    var(--color-accent);
-
-  font-family:
-    var(--font-ui);
-
-  font-size:
-    1.1rem;
-
-  line-height:
-    1;
-}
-
-
-.presentation-page__game-steps li div {
-  display:
-    flex;
-
-  flex-direction:
-    column;
-
-  gap:
-    8px;
-}
-
-
-.presentation-page__game-steps strong {
-  color:
-    var(--color-logo-green);
-
-  font-family:
-    var(--font-ui);
-
-  font-size:
-    1.16rem;
-
-  font-weight:
-    var(--font-weight-ui);
-
-  line-height:
-    1.2;
-}
-
-
-.presentation-page__game-steps li div span {
-  color:
-    var(--color-text);
-
-  font-family:
-    var(--font-main);
-
-  font-size:
-    0.9rem;
-
-  font-weight:
-    500;
-
-  line-height:
-    1.45;
-}
-
-
-.presentation-page__final {
-  width:
-    min(
-      760px,
-      100%
-    );
-
-  margin:
-    28px
-    auto
-    0;
-
-  padding:
-    21px
-    26px;
-
-  border-top:
-    1px
-    solid
-    color-mix(
-      in srgb,
-      var(--color-text) 10%,
-      transparent
-    );
-
-  text-align:
-    center;
-}
-
-
-.presentation-page__final p {
-  margin:
-    0;
-
-  color:
-    var(--color-text);
-
-  font-family:
-    var(--font-main);
-
-  font-size:
-    1.05rem;
-
-  font-weight:
-    500;
-
-  line-height:
-    1.55;
-}
-
-
-.presentation-page__final strong {
-  display:
-    block;
-
-  margin-top:
-    10px;
-
-  color:
-    var(--color-logo-green);
-
-  font-family:
-    var(--font-ui);
-
-  font-size:
-    clamp(
-      1.2rem,
-      1.8vw,
-      1.45rem
-    );
-
-  font-weight:
-    var(--font-weight-ui);
-
-  line-height:
-    1.4;
 }
 
 
@@ -1034,51 +579,6 @@
 
   outline-offset:
     4px;
-}
-
-
-.presentation-page__ready {
-  display:
-    inline-flex;
-
-  align-items:
-    center;
-
-  justify-content:
-    center;
-
-  min-height:
-    44px;
-
-  padding:
-    10px
-    22px;
-
-  border:
-    1px
-    solid
-    var(--color-accent);
-
-  border-radius:
-    var(--radius-button);
-
-  background:
-    var(--color-accent);
-
-  color:
-    var(--color-white);
-
-  font-family:
-    var(--font-main);
-
-  font-size:
-    1.05rem;
-
-  font-weight:
-    600;
-
-  line-height:
-    1.2;
 }
 
 
@@ -1216,28 +716,8 @@
   }
 
 
-  .presentation-page__game-steps {
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(0, 1fr)
-      );
-  }
 
 
-  .presentation-page__game-steps li:last-child {
-    grid-column:
-      1 / -1;
-
-    width:
-      min(
-        50%,
-        330px
-      );
-
-    justify-self:
-      center;
-  }
 }
 
 
@@ -1322,40 +802,12 @@
   }
 
 
-  .presentation-page__game-steps {
-    grid-template-columns:
-      1fr;
-  }
 
 
-  .presentation-page__game-steps li {
-    flex-direction:
-      row;
-
-    align-items:
-      flex-start;
-
-    min-height:
-      0;
-
-    text-align:
-      left;
-  }
 
 
-  .presentation-page__game-steps li:last-child {
-    grid-column:
-      auto;
-
-    width:
-      100%;
-  }
 
 
-  .presentation-page__game-steps li div {
-    align-items:
-      flex-start;
-  }
 
 
   .presentation-page__actions {
@@ -1365,8 +817,7 @@
 
 
   .presentation-page__actions
-  .button,
-  .presentation-page__ready {
+  .button {
     width:
       min(
         100%,
@@ -1393,5 +844,142 @@
   .presentation-page__dot {
     transition:
       none;
+  }
+}
+
+
+/* =========================
+   SHORT PRESENTATION — 3 SCENES
+   Keep welcome text and controls at one readable scale.
+   ========================= */
+
+.presentation-page__welcome-content {
+  --welcome-text-size: clamp(1.25rem, 2vw, 1.65rem);
+}
+
+.presentation-page__welcome-content .presentation-page__eyebrow,
+.presentation-page__welcome-content .presentation-page__title,
+.presentation-page__welcome-content .presentation-page__lead,
+.presentation-page__welcome-content .presentation-page__text,
+.presentation-page__welcome-content .button {
+  font-size: var(--welcome-text-size);
+  line-height: 1.4;
+}
+
+.presentation-page__welcome-content .presentation-page__lead {
+  margin-top: 20px;
+}
+
+.presentation-page__welcome-content .presentation-page__text {
+  margin-top: 12px;
+}
+
+.presentation-page__domain {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  letter-spacing: 0.02em;
+}
+
+.presentation-page__welcome-content .presentation-page__domain {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+}
+
+.presentation-page__card p {
+  font-size: clamp(1.1rem, 1.45vw, 1.3rem);
+  line-height: 1.45;
+}
+
+.presentation-page__card h2 {
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+}
+
+.presentation-page__card {
+  min-height: 0;
+}
+
+.presentation-page__game-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(60dvh, 500px);
+  text-align: center;
+}
+
+.presentation-page__game-intro .presentation-page__header {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.presentation-page__game-intro .presentation-page__title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.15;
+}
+
+.presentation-page__game-intro .presentation-page__domain {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 650px) {
+  .presentation-page__welcome-content {
+    --welcome-text-size: clamp(1.15rem, 4.5vw, 1.4rem);
+  }
+
+  .presentation-page__game-intro {
+    min-height: 55dvh;
+  }
+}
+
+@media (min-width: 651px) and (max-height: 760px) {
+  .presentation-page {
+    padding-block: 18px;
+  }
+
+  .presentation-page__header {
+    margin-bottom: 20px;
+  }
+
+  .presentation-page__card {
+    padding: 18px 22px;
+  }
+
+  .presentation-page__actions,
+  .presentation-page__progress {
+    margin-top: 20px;
+  }
+
+  .presentation-page__logo {
+    margin-block: 12px 18px;
+  }
+}
+
+
+/* =========================
+   WEBSITE CARDS — STAGGERED REVEAL
+   The grid keeps its final dimensions throughout the animation.
+   Returning to the scene restarts the reveal.
+   ========================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .presentation-page__card {
+    animation: presentation-card-reveal 450ms ease-out both;
+  }
+
+  .presentation-page__card:nth-child(1) { animation-delay: 1.5s; }
+  .presentation-page__card:nth-child(2) { animation-delay: 3s; }
+  .presentation-page__card:nth-child(3) { animation-delay: 4.5s; }
+  .presentation-page__card:nth-child(4) { animation-delay: 6s; }
+}
+
+@keyframes presentation-card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
